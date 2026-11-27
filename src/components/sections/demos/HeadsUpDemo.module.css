@@ -1,0 +1,207 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background-color: var(--ga-graphite-2);
+  border-top: 1px solid var(--ga-line-subtle);
+  overflow-x: clip;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(0.9rem, 4.5vw, 4.5rem);
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.6rem, 1.6vw, 1.25rem);
+  min-width: 0;
+}
+
+.copyCol :global(.ga-section-title) {
+  font-size: clamp(1.3rem, 5.2vw, 4.75rem);
+}
+
+.tag {
+  padding: clamp(0.28rem, 0.6vw, 0.42rem) clamp(0.55rem, 1vw, 0.9rem);
+  border-radius: var(--radius-pill);
+  background-color: var(--ga-coral-soft);
+  color: #ff9f88;
+  border: 1px solid rgba(255, 112, 75, 0.45);
+  font-family: var(--font-mono);
+  font-size: clamp(0.54rem, 0.8vw, 0.76rem);
+  letter-spacing: 0.08em;
+}
+
+.body {
+  max-width: 540px;
+  font-size: clamp(0.75rem, 1.15vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--ga-muted);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.timerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: clamp(0.3rem, 0.7vw, 0.5rem) clamp(0.55rem, 1vw, 0.9rem);
+  border-radius: var(--radius-pill);
+  background: var(--ga-lime);
+  color: var(--ga-graphite);
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 0.8vw, 0.76rem);
+  font-weight: 600;
+}
+
+.modeChip {
+  display: inline-flex;
+  align-items: center;
+  padding: clamp(0.3rem, 0.7vw, 0.5rem) clamp(0.55rem, 1vw, 0.9rem);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ga-line-subtle);
+  background: var(--ga-graphite);
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 0.8vw, 0.76rem);
+  color: var(--ga-cream);
+}
+
+/* Stage */
+.stageCol {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(0.75rem, 3cqw, 2rem);
+  min-width: 0;
+}
+
+.reactionBubble {
+  position: absolute;
+  z-index: 3;
+  padding: clamp(0.26rem, 1.5cqw, 0.5rem) clamp(0.5rem, 2.5cqw, 0.95rem);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.52rem, 2.4cqw, 0.85rem);
+  box-shadow: var(--shadow-lift);
+}
+
+.bubbleLeft {
+  top: 0;
+  left: 2%;
+  background: var(--ga-cream);
+  color: var(--ga-graphite);
+  transform: rotate(-6deg);
+}
+
+.bubbleRight {
+  bottom: 0;
+  right: 2%;
+  background: var(--ga-violet);
+  color: var(--ga-cream);
+  transform: rotate(5deg);
+}
+
+.perspectiveWrap {
+  width: min(100%, 460px);
+  perspective: 1100px;
+}
+
+.wordCard {
+  border-radius: clamp(14px, 6cqw, 36px);
+  background-color: var(--ga-coral);
+  color: var(--ga-graphite);
+  padding: clamp(0.65rem, 4.5cqw, 2rem);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 3.2cqw, 1.5rem);
+  transform-style: preserve-3d;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.deckLabel {
+  font-family: var(--font-mono);
+  font-size: clamp(0.42rem, 2.1cqw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.scorePill {
+  padding: clamp(0.14rem, 0.8cqw, 0.28rem) clamp(0.35rem, 1.8cqw, 0.7rem);
+  border-radius: var(--radius-pill);
+  background: var(--ga-graphite);
+  color: var(--ga-lime);
+  font-family: var(--font-mono);
+  font-size: clamp(0.42rem, 2.1cqw, 0.72rem);
+  font-weight: 600;
+}
+
+.promptCenter {
+  background: var(--ga-graphite);
+  color: var(--ga-cream);
+  border-radius: clamp(10px, 4.5cqw, 24px);
+  padding: clamp(0.75rem, 5cqw, 2.25rem) clamp(0.5rem, 3cqw, 1.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.promptWord {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 8cqw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.promptHint {
+  font-size: clamp(0.48rem, 2.3cqw, 0.82rem);
+  color: var(--ga-muted);
+}
+
+.tiltRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.3rem, 1.8cqw, 0.65rem);
+}
+
+.tiltPill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: clamp(0.3rem, 1.6cqw, 0.6rem) clamp(0.3rem, 1.6cqw, 0.65rem);
+  border-radius: clamp(6px, 2.5cqw, 14px);
+  font-family: var(--font-mono);
+  font-size: clamp(0.38rem, 1.9cqw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tiltCorrect {
+  background-color: var(--ga-lime);
+  color: var(--ga-graphite);
+}
+
+.tiltSkip {
+  background-color: var(--ga-violet);
+  color: var(--ga-cream);
+}

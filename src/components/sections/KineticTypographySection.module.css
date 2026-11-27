@@ -1,0 +1,36 @@
+.section {
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background-color: var(--ga-graphite);
+  border-top: 1px solid var(--ga-line-subtle);
+  border-bottom: 1px solid var(--ga-line-subtle);
+  overflow: clip;
+}
+
+.bands {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.floatingChipWrap {
+  position: absolute;
+  top: 50%;
+  right: clamp(1.5rem, 8vw, 7rem);
+  transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.floatingChip {
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--ga-lime);
+  color: var(--ga-graphite);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-6deg);
+}

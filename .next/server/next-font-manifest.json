@@ -1,0 +1,21 @@
+{
+  "app": {
+    "[project]/website/src/app/download/page": [
+      "static/media/SpaceGrotesk_500Medium-s.p.ffc9ca05.ttf",
+      "static/media/SpaceGrotesk_700Bold-s.p.4abfbef7.ttf",
+      "static/media/Inter_400Regular-s.p.0a45faca.ttf",
+      "static/media/Inter_500Medium-s.p.12aacf24.ttf",
+      "static/media/Inter_600SemiBold-s.p.a8762a3f.ttf"
+    ],
+    "[project]/website/src/app/page": [
+      "static/media/SpaceGrotesk_500Medium-s.p.ffc9ca05.ttf",
+      "static/media/SpaceGrotesk_700Bold-s.p.4abfbef7.ttf",
+      "static/media/Inter_400Regular-s.p.0a45faca.ttf",
+      "static/media/Inter_500Medium-s.p.12aacf24.ttf",
+      "static/media/Inter_600SemiBold-s.p.a8762a3f.ttf"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

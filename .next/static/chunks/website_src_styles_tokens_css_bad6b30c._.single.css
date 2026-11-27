@@ -1,0 +1,43 @@
+/* [project]/website/src/styles/tokens.css [app-client] (css) */
+:root {
+  --ga-graphite: #17171d;
+  --ga-graphite-2: #24242c;
+  --ga-graphite-3: #2e2e38;
+  --ga-cream: #f4f0e6;
+  --ga-lime: #dfff47;
+  --ga-lime-deep: #c5e828;
+  --ga-violet: #7654e8;
+  --ga-violet-soft: rgba(118, 84, 232, .22);
+  --ga-coral: #ff704b;
+  --ga-coral-soft: rgba(255, 112, 75, .2);
+  --ga-muted: #b0afb8;
+  --ga-line-subtle: rgba(244, 240, 230, .14);
+  --ga-line-strong: rgba(244, 240, 230, .28);
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-hero: clamp(3.25rem, 11vw, 9.5rem);
+  --text-section: clamp(2.25rem, 6.8vw, 5.75rem);
+  --text-card: clamp(1.5rem, 3vw, 2.75rem);
+  --text-subhead: clamp(1.25rem, 2.2vw, 1.85rem);
+  --text-body: clamp(1rem, 1.15vw, 1.2rem);
+  --text-micro: clamp(.75rem, .85vw, .875rem);
+  --radius-sm: 18px;
+  --radius-md: 28px;
+  --radius-lg: 36px;
+  --radius-hero: 48px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 24px 60px -18px rgba(0, 0, 0, .65);
+  --shadow-lift: 0 12px 32px -10px rgba(0, 0, 0, .55);
+  --shadow-lime-accent: 0 10px 28px -8px rgba(223, 255, 71, .28);
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad-y: clamp(4.5rem, 9vw, 8.5rem);
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-tactile: cubic-bezier(.22, 1, .36, 1);
+  --dur-micro: .16s;
+  --dur-card: .52s;
+  --dur-scene: .76s;
+}
+
+/*# sourceMappingURL=website_src_styles_tokens_css_bad6b30c._.single.css.map*/

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/website/src/motion/primitives/ScrollProgress.module.css"],"sourcesContent":[".track {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 3px;\n  z-index: 60;\n  pointer-events: none;\n  background: rgba(244, 240, 230, 0.06);\n}\n\n.bar {\n  width: 100%;\n  height: 100%;\n  background: var(--ga-lime);\n  transform-origin: left center;\n  transform: scaleX(0);\n}\n"],"names":[],"mappings":"AAAA;;;;;;;;;;;AAWA"}}]
+}

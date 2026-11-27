@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/website/src/motion/primitives/ScrollTextBand.module.css"],"sourcesContent":[".band {\n  width: 100%;\n  overflow: hidden;\n  padding-block: clamp(0.35rem, 1vw, 0.75rem);\n  user-select: none;\n}\n\n.track {\n  display: inline-flex;\n  align-items: center;\n  gap: clamp(1.25rem, 3vw, 2.75rem);\n  white-space: nowrap;\n  will-change: transform;\n}\n\n.word {\n  display: inline-flex;\n  align-items: center;\n  gap: clamp(1.25rem, 3vw, 2.75rem);\n  font-family: var(--font-display);\n  font-weight: 700;\n  font-size: clamp(3rem, 9.5vw, 8.25rem);\n  line-height: 0.9;\n  letter-spacing: -0.04em;\n  color: var(--ga-cream);\n  text-transform: uppercase;\n}\n\n.outline {\n  color: transparent;\n  -webkit-text-stroke: 1.5px rgba(244, 240, 230, 0.52);\n}\n\n.accent {\n  color: var(--ga-lime);\n}\n\n.dot {\n  width: clamp(0.5rem, 1.1vw, 0.85rem);\n  height: clamp(0.5rem, 1.1vw, 0.85rem);\n  border-radius: 999px;\n  background-color: var(--ga-coral);\n  flex-shrink: 0;\n}\n"],"names":[],"mappings":"AAAA;;;;;;;;;;AAOA;;;;;;;;AAQA;;;;;;;;;;;;;AAaA;;;;;AAKA;;;;AAIA"}}]
+}

@@ -1,0 +1,53 @@
+:root {
+  /* Core GameAlong Palette */
+  --ga-graphite: #17171D;
+  --ga-graphite-2: #24242C;
+  --ga-graphite-3: #2E2E38;
+  --ga-cream: #F4F0E6;
+  --ga-lime: #DFFF47;
+  --ga-lime-deep: #C5E828;
+  --ga-violet: #7654E8;
+  --ga-violet-soft: rgba(118, 84, 232, 0.22);
+  --ga-coral: #FF704B;
+  --ga-coral-soft: rgba(255, 112, 75, 0.2);
+  --ga-muted: #B0AFB8;
+  --ga-line-subtle: rgba(244, 240, 230, 0.14);
+  --ga-line-strong: rgba(244, 240, 230, 0.28);
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Responsive Type Scale */
+  --text-hero: clamp(3.25rem, 11vw, 9.5rem);
+  --text-section: clamp(2.25rem, 6.8vw, 5.75rem);
+  --text-card: clamp(1.5rem, 3vw, 2.75rem);
+  --text-subhead: clamp(1.25rem, 2.2vw, 1.85rem);
+  --text-body: clamp(1rem, 1.15vw, 1.2rem);
+  --text-micro: clamp(0.75rem, 0.85vw, 0.875rem);
+
+  /* Radii (token set: 18px, 28px, 36px, 48px) */
+  --radius-sm: 18px;
+  --radius-md: 28px;
+  --radius-lg: 36px;
+  --radius-hero: 48px;
+  --radius-pill: 9999px;
+
+  /* Shadows — soft, layered, restrained */
+  --shadow-card: 0 24px 60px -18px rgba(0, 0, 0, 0.65);
+  --shadow-lift: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+  --shadow-lime-accent: 0 10px 28px -8px rgba(223, 255, 71, 0.28);
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad-y: clamp(4.5rem, 9vw, 8.5rem);
+
+  /* Motion Timing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 160ms;
+  --dur-card: 520ms;
+  --dur-scene: 760ms;
+}

@@ -1,0 +1,119 @@
+/* [project]/website/src/components/sections/PlayNearbySection.module.css [app-client] (css) */
+.PlayNearbySection-module__UugcYW__section {
+  padding-block: var(--section-pad-y);
+  background-color: var(--ga-graphite-2);
+  border-top: 1px solid var(--ga-line-subtle);
+  position: relative;
+  overflow-x: clip;
+}
+
+.PlayNearbySection-module__UugcYW__grid {
+  grid-template-columns: .95fr 1.05fr;
+  align-items: center;
+  gap: max(.9rem, min(4.5vw, 4.5rem));
+  display: grid;
+}
+
+.PlayNearbySection-module__UugcYW__visualCol {
+  justify-content: center;
+  min-width: 0;
+  display: flex;
+  container-type: inline-size;
+}
+
+.PlayNearbySection-module__UugcYW__stageCard {
+  background-color: var(--ga-graphite);
+  border: 1.5px solid var(--ga-line-subtle);
+  width: min(100%, 440px);
+  box-shadow: var(--shadow-card);
+  border-radius: max(14px, min(6cqw, 36px));
+  flex-direction: column;
+  gap: max(.45rem, min(2.2cqw, .9rem));
+  padding: max(.55rem, min(3.2cqw, 1.25rem));
+  display: flex;
+}
+
+.PlayNearbySection-module__UugcYW__meshSvg {
+  width: 100%;
+  height: auto;
+}
+
+.PlayNearbySection-module__UugcYW__lobbyBar {
+  background: var(--ga-graphite-2);
+  border: 1px solid var(--ga-line-subtle);
+  border-radius: max(8px, min(3cqw, 16px));
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .35rem;
+  padding: max(.35rem, min(2cqw, .75rem)) max(.5rem, min(2.5cqw, 1rem));
+  display: flex;
+}
+
+.PlayNearbySection-module__UugcYW__lobbyCode {
+  font-family: var(--font-mono);
+  color: var(--ga-cream);
+  letter-spacing: .06em;
+  font-size: max(.44rem, min(2.1cqw, .74rem));
+}
+
+.PlayNearbySection-module__UugcYW__lobbyStatus {
+  font-family: var(--font-mono);
+  color: var(--ga-lime);
+  font-size: max(.44rem, min(2cqw, .72rem));
+  font-weight: 600;
+}
+
+.PlayNearbySection-module__UugcYW__copyCol {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(.6rem, min(1.6vw, 1.25rem));
+  min-width: 0;
+  display: flex;
+}
+
+.PlayNearbySection-module__UugcYW__copyCol .ga-section-title {
+  font-size: max(1.3rem, min(5.2vw, 4.75rem));
+}
+
+.PlayNearbySection-module__UugcYW__eyebrowPill {
+  border-radius: var(--radius-pill);
+  background-color: var(--ga-violet-soft);
+  color: #c8b8ff;
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  border: 1px solid rgba(118, 84, 232, .45);
+  align-items: center;
+  gap: .4rem;
+  padding: max(.28rem, min(.6vw, .42rem)) max(.55rem, min(1vw, .9rem));
+  font-size: max(.52rem, min(.78vw, .74rem));
+  display: inline-flex;
+}
+
+.PlayNearbySection-module__UugcYW__body {
+  max-width: 540px;
+  color: var(--ga-muted);
+  font-size: max(.75rem, min(1.15vw, 1.15rem));
+  line-height: 1.55;
+}
+
+.PlayNearbySection-module__UugcYW__platformNote {
+  border: 1px solid var(--ga-line-subtle);
+  background: var(--ga-graphite);
+  color: var(--ga-cream);
+  border-radius: max(10px, min(1.4vw, 18px));
+  align-items: flex-start;
+  gap: .5rem;
+  padding: max(.5rem, min(1.2vw, .9rem)) max(.6rem, min(1.4vw, 1.05rem));
+  font-size: max(.68rem, min(.95vw, .88rem));
+  line-height: 1.45;
+  display: flex;
+}
+
+.PlayNearbySection-module__UugcYW__platformNote svg {
+  color: var(--ga-lime);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/*# sourceMappingURL=website_src_components_sections_PlayNearbySection_module_css_bad6b30c._.single.css.map*/

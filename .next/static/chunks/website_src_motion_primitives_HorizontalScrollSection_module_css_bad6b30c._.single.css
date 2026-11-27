@@ -1,0 +1,135 @@
+/* [project]/website/src/motion/primitives/HorizontalScrollSection.module.css [app-client] (css) */
+.HorizontalScrollSection-module__M6aeLq__section {
+  background-color: var(--ga-graphite);
+  width: 100%;
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.HorizontalScrollSection-module__M6aeLq__stickyViewport {
+  flex-direction: column;
+  justify-content: center;
+  gap: max(1rem, min(2vh, 1.75rem));
+  min-height: max(500px, min(72svh, 700px));
+  padding-top: max(4.25rem, min(6.5vh, 5.25rem));
+  padding-bottom: max(2rem, min(4vh, 3rem));
+  display: flex;
+}
+
+.HorizontalScrollSection-module__M6aeLq__header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  display: flex;
+}
+
+.HorizontalScrollSection-module__M6aeLq__headerText {
+  flex-direction: column;
+  gap: .5rem;
+  max-width: 680px;
+  display: flex;
+}
+
+.HorizontalScrollSection-module__M6aeLq__subtitle {
+  max-width: 380px;
+  color: var(--ga-muted);
+  font-size: max(.88rem, min(1.1vw, 1.05rem));
+  line-height: 1.5;
+}
+
+.HorizontalScrollSection-module__M6aeLq__trackShell {
+  width: 100%;
+  overflow: visible;
+}
+
+.HorizontalScrollSection-module__M6aeLq__track {
+  padding-inline: var(--gutter);
+  will-change: transform;
+  align-items: stretch;
+  gap: max(.9rem, min(1.8vw, 1.5rem));
+  width: max-content;
+  padding-top: .35rem;
+  padding-bottom: .35rem;
+  display: flex;
+}
+
+.HorizontalScrollSection-module__M6aeLq__footerBar {
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  display: flex;
+}
+
+.HorizontalScrollSection-module__M6aeLq__progressTrack {
+  background: var(--ga-line-subtle);
+  border-radius: 999px;
+  flex: 1;
+  max-width: 320px;
+  height: 4px;
+  overflow: hidden;
+}
+
+.HorizontalScrollSection-module__M6aeLq__progressFill {
+  background: var(--ga-lime);
+  transform-origin: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(.12);
+}
+
+@media (min-width: 960px) {
+  .HorizontalScrollSection-module__M6aeLq__track {
+    width: 100%;
+    max-width: var(--container-max);
+    padding-inline: var(--gutter);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-left: auto;
+    margin-right: auto;
+    display: grid;
+  }
+
+  .HorizontalScrollSection-module__M6aeLq__footerBar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .HorizontalScrollSection-module__M6aeLq__stickyViewport {
+    min-height: auto;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .HorizontalScrollSection-module__M6aeLq__trackShell {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overflow-x: auto;
+  }
+
+  .HorizontalScrollSection-module__M6aeLq__trackShell::-webkit-scrollbar {
+    display: none;
+  }
+
+  .HorizontalScrollSection-module__M6aeLq__track {
+    padding-inline: var(--gutter);
+    padding-bottom: .5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .HorizontalScrollSection-module__M6aeLq__stickyViewport {
+    min-height: auto;
+  }
+
+  @media (max-width: 959px) {
+    .HorizontalScrollSection-module__M6aeLq__trackShell {
+      scroll-snap-type: x mandatory;
+      overflow-x: auto;
+    }
+  }
+}
+
+/*# sourceMappingURL=website_src_motion_primitives_HorizontalScrollSection_module_css_bad6b30c._.single.css.map*/

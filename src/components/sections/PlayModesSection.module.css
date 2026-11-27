@@ -1,0 +1,136 @@
+.section {
+  position: relative;
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  background-color: var(--ga-graphite);
+  border-top: 1px solid var(--ga-line-subtle);
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 680px;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(215px, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: 0.25rem;
+  scrollbar-width: none;
+}
+
+.cardsGrid::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  scroll-snap-align: center;
+  border-radius: var(--radius-md);
+  background-color: var(--ga-graphite-2);
+  border: 1.5px solid var(--ga-line-subtle);
+  padding: clamp(0.9rem, 1.8vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-micro) ease;
+}
+
+.card:hover {
+  border-color: var(--ga-line-strong);
+}
+
+.accent_coral .modeIcon {
+  background: var(--ga-coral-soft);
+  color: #ffb29e;
+}
+
+.accent_lime .modeIcon {
+  background: rgba(223, 255, 71, 0.16);
+  color: var(--ga-lime);
+}
+
+.accent_violet .modeIcon {
+  background: var(--ga-violet-soft);
+  color: #d6c9ff;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.modeIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(244, 240, 230, 0.08);
+  color: var(--ga-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ga-muted);
+  text-align: right;
+}
+
+.diagramBox {
+  border-radius: var(--radius-sm);
+  background: var(--ga-graphite);
+  border: 1px solid var(--ga-line-subtle);
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagramSvg {
+  width: 100%;
+  max-width: 135px;
+  height: auto;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  letter-spacing: -0.03em;
+  color: var(--ga-cream);
+}
+
+.desc {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ga-muted);
+}
+
+.supported {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--ga-line-subtle);
+}
+
+.supportedList {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ga-lime);
+}

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/website/src/components/sections/KineticTypographySection.module.css"],"sourcesContent":[".section {\n  position: relative;\n  padding-block: clamp(4rem, 8vw, 7rem);\n  background-color: var(--ga-graphite);\n  border-top: 1px solid var(--ga-line-subtle);\n  border-bottom: 1px solid var(--ga-line-subtle);\n  overflow: clip;\n}\n\n.bands {\n  display: flex;\n  flex-direction: column;\n  gap: 0.4rem;\n}\n\n.floatingChipWrap {\n  position: absolute;\n  top: 50%;\n  right: clamp(1.5rem, 8vw, 7rem);\n  transform: translateY(-50%);\n  z-index: 3;\n  pointer-events: none;\n}\n\n.floatingChip {\n  padding: 0.7rem 1.25rem;\n  border-radius: var(--radius-pill);\n  background-color: var(--ga-lime);\n  color: var(--ga-graphite);\n  font-family: var(--font-mono);\n  font-weight: 600;\n  font-size: 0.78rem;\n  letter-spacing: 0.14em;\n  box-shadow: var(--shadow-card);\n  transform: rotate(-6deg);\n}\n"],"names":[],"mappings":"AAAA;;;;;;;;;;AASA;;;;;;AAMA;;;;;;;;;AASA"}}]
+}

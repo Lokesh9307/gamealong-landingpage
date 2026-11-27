@@ -1,0 +1,131 @@
+/* [project]/website/src/components/ui/IosInstallModal.module.css [app-client] (css) */
+.IosInstallModal-module__nzOz6W__overlay {
+  z-index: 120;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+  display: flex;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.IosInstallModal-module__nzOz6W__backdrop {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: rgba(15, 15, 20, .78);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.IosInstallModal-module__nzOz6W__card {
+  z-index: 2;
+  border-radius: var(--radius-lg);
+  background-color: var(--ga-graphite-2);
+  border: 1.5px solid var(--ga-line-strong);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-card);
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: max(1.25rem, min(3vw, 1.9rem));
+  display: flex;
+  position: relative;
+}
+
+.IosInstallModal-module__nzOz6W__topRow {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+  display: flex;
+}
+
+.IosInstallModal-module__nzOz6W__brandRow {
+  align-items: center;
+  gap: .85rem;
+  display: flex;
+}
+
+.IosInstallModal-module__nzOz6W__title {
+  font-family: var(--font-display);
+  color: var(--ga-cream);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.IosInstallModal-module__nzOz6W__subtitle {
+  color: var(--ga-muted);
+  margin-top: .25rem;
+  font-size: .88rem;
+}
+
+.IosInstallModal-module__nzOz6W__closeBtn {
+  border: 1px solid var(--ga-line-subtle);
+  width: 34px;
+  height: 34px;
+  color: var(--ga-muted);
+  transition: color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+  border-radius: 999px;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.IosInstallModal-module__nzOz6W__closeBtn:hover {
+  color: var(--ga-cream);
+  border-color: var(--ga-cream);
+}
+
+.IosInstallModal-module__nzOz6W__stepsBox {
+  flex-direction: column;
+  gap: .65rem;
+  display: flex;
+}
+
+.IosInstallModal-module__nzOz6W__stepRow {
+  border-radius: var(--radius-sm);
+  background-color: var(--ga-graphite);
+  border: 1px solid var(--ga-line-subtle);
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem .9rem;
+  display: flex;
+}
+
+.IosInstallModal-module__nzOz6W__stepBadge {
+  background-color: var(--ga-lime);
+  width: 32px;
+  height: 32px;
+  color: var(--ga-graphite);
+  border-radius: 10px;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.IosInstallModal-module__nzOz6W__stepText {
+  color: var(--ga-muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.IosInstallModal-module__nzOz6W__stepText strong {
+  color: var(--ga-cream);
+  font-weight: 600;
+}
+
+.IosInstallModal-module__nzOz6W__actions {
+  flex-direction: column;
+  gap: .6rem;
+  display: flex;
+}
+
+/*# sourceMappingURL=website_src_components_ui_IosInstallModal_module_css_bad6b30c._.single.css.map*/

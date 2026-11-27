@@ -1,0 +1,91 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background-color: var(--ga-graphite-2);
+  border-top: 1px solid var(--ga-line-subtle);
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 720px;
+  margin-bottom: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.trackLineWrap {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  overflow: hidden;
+}
+
+.trackBg {
+  position: absolute;
+  inset: 0;
+  background: var(--ga-line-subtle);
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0;
+  background: var(--ga-lime);
+  transform-origin: left center;
+}
+
+/* Preserves 3-column horizontal composition across screens */
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(210px, 1fr));
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.stepsGrid::-webkit-scrollbar {
+  display: none;
+}
+
+.stepCard {
+  scroll-snap-align: center;
+  border-radius: var(--radius-md);
+  background: var(--ga-graphite);
+  border: 1px solid var(--ga-line-subtle);
+  padding: clamp(1.05rem, 2.5vw, 2.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ga-lime);
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.3vw, 1.95rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ga-cream);
+}
+
+.stepCopy {
+  font-size: clamp(0.85rem, 1.05vw, 1rem);
+  color: var(--ga-cream);
+  line-height: 1.48;
+}
+
+.stepDetail {
+  font-size: clamp(0.78rem, 0.95vw, 0.92rem);
+  color: var(--ga-muted);
+  line-height: 1.5;
+  margin-top: auto;
+}

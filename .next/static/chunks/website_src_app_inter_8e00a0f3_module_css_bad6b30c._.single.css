@@ -1,0 +1,43 @@
+/* [project]/website/src/app/inter_8e00a0f3.module.css [app-client] (css) */
+@font-face {
+  font-family: inter;
+  src: url("../media/Inter_400Regular-s.p.0a45faca.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: inter;
+  src: url("../media/Inter_500Medium-s.p.12aacf24.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: inter;
+  src: url("../media/Inter_600SemiBold-s.p.a8762a3f.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: inter Fallback;
+  src: local(Arial);
+  ascent-override: 89.79%;
+  descent-override: 22.36%;
+  line-gap-override: 0.0%;
+  size-adjust: 107.89%;
+}
+
+.inter_8e00a0f3-module__2ue6oW__className {
+  font-family: inter, inter Fallback;
+}
+
+.inter_8e00a0f3-module__2ue6oW__variable {
+  --font-inter: "inter", "inter Fallback";
+}
+
+/*# sourceMappingURL=website_src_app_inter_8e00a0f3_module_css_bad6b30c._.single.css.map*/

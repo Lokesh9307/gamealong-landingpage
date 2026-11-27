@@ -1,0 +1,154 @@
+.card {
+  width: clamp(220px, 60vw, 310px);
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--ga-graphite-2);
+  border: 1.5px solid var(--ga-line-subtle);
+  padding: clamp(0.9rem, 1.6vw, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-micro) ease, transform var(--dur-micro) ease;
+}
+
+@media (min-width: 768px) {
+  .card {
+    width: clamp(260px, 32vw, 340px);
+  }
+}
+
+@media (min-width: 960px) {
+  .card {
+    width: 100%;
+  }
+}
+
+.card:hover {
+  border-color: var(--ga-line-strong);
+  transform: translateY(-2px);
+}
+
+.accent_violet .badge {
+  background: var(--ga-violet-soft);
+  color: #d6c9ff;
+}
+
+.accent_lime .badge {
+  background: rgba(223, 255, 71, 0.16);
+  color: var(--ga-lime);
+}
+
+.accent_coral .badge {
+  background: var(--ga-coral-soft);
+  color: #ffb29e;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.indexChip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ga-muted);
+}
+
+.badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 240, 230, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ga-cream);
+}
+
+.artWrap {
+  border-radius: var(--radius-sm);
+  background-color: var(--ga-graphite);
+  border: 1px solid var(--ga-line-subtle);
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artSvg {
+  width: 100%;
+  max-width: 155px;
+  height: auto;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ga-cream);
+}
+
+.cardSummary {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ga-muted);
+}
+
+.cardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.playerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ga-cream);
+}
+
+.modesWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.modePill {
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ga-line-subtle);
+  font-size: 0.68rem;
+  color: var(--ga-muted);
+}
+
+.discoverLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--ga-line-subtle);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ga-lime);
+  transition: opacity var(--dur-micro) ease;
+}
+
+.discoverLink:hover {
+  opacity: 0.85;
+}

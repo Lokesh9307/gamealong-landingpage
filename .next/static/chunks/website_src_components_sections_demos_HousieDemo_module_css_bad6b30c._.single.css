@@ -1,0 +1,182 @@
+/* [project]/website/src/components/sections/demos/HousieDemo.module.css [app-client] (css) */
+.HousieDemo-module__37g4-a__section {
+  padding-block: var(--section-pad-y);
+  background-color: var(--ga-graphite);
+  border-top: 1px solid var(--ga-line-subtle);
+  position: relative;
+  overflow-x: clip;
+}
+
+.HousieDemo-module__37g4-a__grid {
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: max(.9rem, min(4.5vw, 4.5rem));
+  display: grid;
+}
+
+.HousieDemo-module__37g4-a__ticketCol {
+  perspective: 1200px;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.HousieDemo-module__37g4-a__ticketStage {
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  position: relative;
+}
+
+.HousieDemo-module__37g4-a__backdropCard {
+  background-color: var(--ga-coral);
+  opacity: .9;
+  border-radius: max(12px, min(5cqw, 28px));
+  position: absolute;
+  top: .5rem;
+  bottom: .15rem;
+  left: .25rem;
+  right: .25rem;
+  transform: rotate(-2.5deg);
+}
+
+.HousieDemo-module__37g4-a__ticket {
+  z-index: 2;
+  background-color: var(--ga-cream);
+  color: var(--ga-graphite);
+  box-shadow: var(--shadow-card);
+  border-radius: max(12px, min(5cqw, 28px));
+  flex-direction: column;
+  gap: max(.45rem, min(2.2cqw, 1rem));
+  padding: max(.55rem, min(3.6cqw, 1.55rem));
+  display: flex;
+  position: relative;
+}
+
+.HousieDemo-module__37g4-a__ticketHead {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .35rem;
+  display: flex;
+}
+
+.HousieDemo-module__37g4-a__ticketBrand {
+  font-family: var(--font-mono);
+  letter-spacing: .1em;
+  color: rgba(23, 23, 29, .65);
+  font-size: max(.44rem, min(1.9cqw, .72rem));
+  font-weight: 600;
+}
+
+.HousieDemo-module__37g4-a__claimPill {
+  border-radius: var(--radius-pill);
+  background-color: var(--ga-lime);
+  color: var(--ga-graphite);
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  padding: max(.16rem, min(.7cqw, .28rem)) max(.35rem, min(1.4cqw, .65rem));
+  font-size: max(.42rem, min(1.7cqw, .68rem));
+  font-weight: 600;
+}
+
+.HousieDemo-module__37g4-a__gridRows {
+  flex-direction: column;
+  gap: max(2px, min(1cqw, .45rem));
+  display: flex;
+  position: relative;
+}
+
+.HousieDemo-module__37g4-a__topLineGlow {
+  border: 2px solid var(--ga-violet);
+  pointer-events: none;
+  border-radius: max(6px, min(2cqw, 12px));
+  height: calc(33.33% + 3px);
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+}
+
+.HousieDemo-module__37g4-a__ticketRow {
+  grid-template-columns: repeat(9, 1fr);
+  gap: max(2px, min(.9cqw, .45rem));
+  display: grid;
+}
+
+.HousieDemo-module__37g4-a__cell {
+  aspect-ratio: 1;
+  font-family: var(--font-display);
+  background: rgba(23, 23, 29, .08);
+  border-radius: max(3px, min(1.4cqw, 8px));
+  justify-content: center;
+  align-items: center;
+  font-size: max(.48rem, min(2.7cqw, 1.05rem));
+  font-weight: 700;
+  display: flex;
+}
+
+.HousieDemo-module__37g4-a__cellEmpty {
+  background: rgba(23, 23, 29, .03);
+}
+
+.HousieDemo-module__37g4-a__cellTopMarked {
+  background-color: var(--ga-lime);
+}
+
+.HousieDemo-module__37g4-a__cellExtraMarked {
+  background-color: rgba(118, 84, 232, .2);
+}
+
+.HousieDemo-module__37g4-a__ticketFoot {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  color: rgba(23, 23, 29, .65);
+  border-top: 1px solid rgba(23, 23, 29, .12);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem;
+  padding-top: max(.3rem, min(1.5cqw, .65rem));
+  font-size: max(.4rem, min(1.6cqw, .66rem));
+  display: flex;
+}
+
+.HousieDemo-module__37g4-a__copyCol {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(.6rem, min(1.6vw, 1.25rem));
+  min-width: 0;
+  display: flex;
+}
+
+.HousieDemo-module__37g4-a__copyCol .ga-section-title {
+  font-size: max(1.3rem, min(5.2vw, 4.75rem));
+}
+
+.HousieDemo-module__37g4-a__tag {
+  border-radius: var(--radius-pill);
+  color: var(--ga-lime);
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  background-color: rgba(223, 255, 71, .14);
+  border: 1px solid rgba(223, 255, 71, .38);
+  padding: max(.28rem, min(.6vw, .42rem)) max(.55rem, min(1vw, .9rem));
+  font-size: max(.54rem, min(.8vw, .76rem));
+}
+
+.HousieDemo-module__37g4-a__body {
+  max-width: 540px;
+  color: var(--ga-muted);
+  font-size: max(.75rem, min(1.15vw, 1.15rem));
+  line-height: 1.55;
+}
+
+.HousieDemo-module__37g4-a__truthBadge {
+  border: 1px solid var(--ga-line-subtle);
+  background: var(--ga-graphite-2);
+  font-family: var(--font-mono);
+  color: var(--ga-cream);
+  border-radius: max(10px, min(1.4vw, 18px));
+  padding: max(.4rem, min(.9vw, .65rem)) max(.6rem, min(1.1vw, 1rem));
+  font-size: max(.58rem, min(.8vw, .78rem));
+}
+
+/*# sourceMappingURL=website_src_components_sections_demos_HousieDemo_module_css_bad6b30c._.single.css.map*/

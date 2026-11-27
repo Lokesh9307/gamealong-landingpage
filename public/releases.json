@@ -1,0 +1,38 @@
+{
+  "appName": "GameAlong",
+  "packageId": "com.travelgames.app",
+  "websiteUrl": "https://gamealong.pages.dev",
+  "downloadPageUrl": "https://gamealong.pages.dev/download",
+  "iosPwaUrl": "https://gamealong.pages.dev",
+  "updatedAt": "2026-11-27T17:33:22Z",
+  "latest": {
+    "version": "0.1.0",
+    "versionCode": 1,
+    "tag": "v0.1.0-b1",
+    "platform": "android",
+    "minAndroid": "Android 7.0+ (API 24)",
+    "releasedAt": "2026-11-26T18:37:16Z",
+    "sizeBytes": 71613595,
+    "sizeLabel": "68.3 MB",
+    "sha256": "17b4e7cf6852f5fb48374cc1096c965775a3bcb564ba7b55add73eab4801340e",
+    "apkUrl": "/downloads/GameAlong.apk",
+    "githubReleaseUrl": "https://github.com/Lokesh9307/GameAlong/releases/download/v0.1.0-b1/GameAlong-v0.1.0-b1.apk",
+    "notes": "Initial standalone release with Cloudflare Workers multiplayer, Guess Ahead, Play Nearby, and OTA updates."
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "versionCode": 1,
+      "tag": "v0.1.0-b1",
+      "platform": "android",
+      "minAndroid": "Android 7.0+ (API 24)",
+      "releasedAt": "2026-11-26T18:37:16Z",
+      "sizeBytes": 71613595,
+      "sizeLabel": "68.3 MB",
+      "sha256": "17b4e7cf6852f5fb48374cc1096c965775a3bcb564ba7b55add73eab4801340e",
+      "apkUrl": "/downloads/GameAlong.apk",
+      "githubReleaseUrl": "https://github.com/Lokesh9307/GameAlong/releases/download/v0.1.0-b1/GameAlong-v0.1.0-b1.apk",
+      "notes": "Initial standalone release with Cloudflare Workers multiplayer, Guess Ahead, Play Nearby, and OTA updates."
+    }
+  ]
+}

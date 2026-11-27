@@ -1,0 +1,50 @@
+/* [project]/website/src/motion/primitives/ScrollTextBand.module.css [app-client] (css) */
+.ScrollTextBand-module__C_PiFq__band {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  width: 100%;
+  padding-top: max(.35rem, min(1vw, .75rem));
+  padding-bottom: max(.35rem, min(1vw, .75rem));
+  overflow: hidden;
+}
+
+.ScrollTextBand-module__C_PiFq__track {
+  white-space: nowrap;
+  will-change: transform;
+  align-items: center;
+  gap: max(1.25rem, min(3vw, 2.75rem));
+  display: inline-flex;
+}
+
+.ScrollTextBand-module__C_PiFq__word {
+  font-family: var(--font-display);
+  letter-spacing: -.04em;
+  color: var(--ga-cream);
+  text-transform: uppercase;
+  align-items: center;
+  gap: max(1.25rem, min(3vw, 2.75rem));
+  font-size: max(3rem, min(9.5vw, 8.25rem));
+  font-weight: 700;
+  line-height: .9;
+  display: inline-flex;
+}
+
+.ScrollTextBand-module__C_PiFq__outline {
+  color: rgba(0, 0, 0, 0);
+  -webkit-text-stroke: 1.5px rgba(244, 240, 230, .52);
+}
+
+.ScrollTextBand-module__C_PiFq__accent {
+  color: var(--ga-lime);
+}
+
+.ScrollTextBand-module__C_PiFq__dot {
+  background-color: var(--ga-coral);
+  border-radius: 999px;
+  flex-shrink: 0;
+  width: max(.5rem, min(1.1vw, .85rem));
+  height: max(.5rem, min(1.1vw, .85rem));
+}
+
+/*# sourceMappingURL=website_src_motion_primitives_ScrollTextBand_module_css_bad6b30c._.single.css.map*/

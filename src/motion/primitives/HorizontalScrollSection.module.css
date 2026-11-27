@@ -1,0 +1,131 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: var(--ga-graphite);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.stickyViewport {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(500px, 72svh, 700px);
+  gap: clamp(1rem, 2vh, 1.75rem);
+  padding-top: clamp(4.25rem, 6.5vh, 5.25rem);
+  padding-bottom: clamp(2rem, 4vh, 3rem);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 680px;
+}
+
+.subtitle {
+  max-width: 380px;
+  color: var(--ga-muted);
+  font-size: clamp(0.88rem, 1.1vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.trackShell {
+  width: 100%;
+  overflow: visible;
+}
+
+.track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.9rem, 1.8vw, 1.5rem);
+  padding-inline: var(--gutter);
+  padding-block: 0.35rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.footerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.progressTrack {
+  flex: 1;
+  max-width: 320px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ga-line-subtle);
+  overflow: hidden;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background: var(--ga-lime);
+  transform-origin: left center;
+  transform: scaleX(0.12);
+}
+
+/* Desktop: justify all 3 game cards evenly across the full container */
+@media (min-width: 960px) {
+  .track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .footerBar {
+    display: none;
+  }
+}
+
+/* Mobile (<768px): native horizontal swipe snap */
+@media (max-width: 767px) {
+  .stickyViewport {
+    min-height: auto;
+    padding-block: 3rem;
+  }
+
+  .trackShell {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .trackShell::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track {
+    padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickyViewport {
+    min-height: auto;
+  }
+
+  @media (max-width: 959px) {
+    .trackShell {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+  }
+}

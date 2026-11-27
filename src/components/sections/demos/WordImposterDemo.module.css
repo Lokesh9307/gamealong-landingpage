@@ -1,0 +1,238 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background-color: var(--ga-graphite-2);
+  border-top: 1px solid var(--ga-line-subtle);
+  overflow-x: clip;
+}
+
+/* Same side-by-side spatial layout scaled proportionally across screens */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(0.9rem, 4.5vw, 4.5rem);
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.6rem, 1.6vw, 1.25rem);
+  min-width: 0;
+}
+
+.copyCol :global(.ga-section-title) {
+  font-size: clamp(1.3rem, 5.2vw, 4.75rem);
+}
+
+.tag {
+  padding: clamp(0.28rem, 0.6vw, 0.42rem) clamp(0.55rem, 1vw, 0.9rem);
+  border-radius: var(--radius-pill);
+  background-color: var(--ga-violet-soft);
+  color: #c8b8ff;
+  border: 1px solid rgba(118, 84, 232, 0.45);
+  font-family: var(--font-mono);
+  font-size: clamp(0.54rem, 0.8vw, 0.76rem);
+  letter-spacing: 0.08em;
+}
+
+.body {
+  max-width: 540px;
+  font-size: clamp(0.75rem, 1.15vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--ga-muted);
+}
+
+.modesMeta {
+  padding: clamp(0.4rem, 0.9vw, 0.65rem) clamp(0.6rem, 1.1vw, 1rem);
+  border-radius: clamp(10px, 1.4vw, 18px);
+  border: 1px solid var(--ga-line-subtle);
+  background: var(--ga-graphite);
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 0.8vw, 0.78rem);
+  color: var(--ga-cream);
+}
+
+/* Visual Stage uses container queries so stacked/flipping cards never clip */
+.stageCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+  min-width: 0;
+}
+
+.cardArena {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 420 / 340;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imposterCard {
+  position: absolute;
+  top: 5%;
+  left: 2%;
+  width: 56%;
+  height: 78%;
+  border-radius: clamp(12px, 6cqw, 28px);
+  background-color: var(--ga-violet);
+  color: var(--ga-cream);
+  padding: clamp(0.55rem, 4.5cqw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-8deg);
+}
+
+.imposterHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.44rem, 2.5cqw, 0.72rem);
+  letter-spacing: 0.08em;
+}
+
+.imposterTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.85rem, 6.2cqw, 1.75rem);
+  line-height: 1;
+}
+
+.imposterSub {
+  font-size: clamp(0.5rem, 3cqw, 0.85rem);
+  opacity: 0.9;
+}
+
+.flipPerspective {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  height: 82%;
+  perspective: 1200px;
+  transform: translate(12%, 4%);
+}
+
+.flipCard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: clamp(12px, 6cqw, 28px);
+  padding: clamp(0.6rem, 4.8cqw, 1.45rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+}
+
+.frontFace {
+  background-color: var(--ga-cream);
+  color: var(--ga-graphite);
+}
+
+.backFace {
+  background-color: var(--ga-graphite);
+  color: var(--ga-cream);
+  border: 2px solid var(--ga-line-strong);
+  transform: rotateY(180deg);
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.5rem, 2.8cqw, 0.8rem);
+  letter-spacing: 0.12em;
+}
+
+.crewTag {
+  font-family: var(--font-mono);
+  font-size: clamp(0.42rem, 2.4cqw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(23, 23, 29, 0.65);
+}
+
+.clueMask {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: clamp(0.4rem, 3.2cqw, 1rem);
+  border-radius: clamp(8px, 3.5cqw, 16px);
+  background: rgba(23, 23, 29, 0.07);
+}
+
+.clueWord {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.75rem, 5cqw, 1.45rem);
+  letter-spacing: -0.02em;
+}
+
+.clueHint {
+  font-size: clamp(0.48rem, 2.7cqw, 0.8rem);
+  color: rgba(23, 23, 29, 0.68);
+}
+
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: clamp(0.4rem, 2.2cqw, 0.68rem);
+  color: rgba(23, 23, 29, 0.62);
+}
+
+.secretChip {
+  position: absolute;
+  z-index: 3;
+  bottom: 4%;
+  right: 2%;
+  padding: clamp(0.28rem, 1.8cqw, 0.55rem) clamp(0.5rem, 3cqw, 0.95rem);
+  border-radius: var(--radius-pill);
+  background-color: var(--ga-lime);
+  color: var(--ga-graphite);
+  font-family: var(--font-mono);
+  font-size: clamp(0.45rem, 2.5cqw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  box-shadow: var(--shadow-lift);
+}
+
+.avatarsRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.35rem, 1.2vw, 0.65rem);
+}
+
+.avatar {
+  width: clamp(26px, 5vw, 44px);
+  height: clamp(26px, 5vw, 44px);
+  border-radius: 999px;
+  background-color: var(--ga-graphite);
+  border: 1.5px solid var(--ga-line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 1vw, 0.75rem);
+  color: var(--ga-cream);
+}
+
+.avatarSuspect {
+  background-color: var(--ga-coral);
+  border-color: var(--ga-coral);
+  color: var(--ga-graphite);
+  font-weight: 700;
+}

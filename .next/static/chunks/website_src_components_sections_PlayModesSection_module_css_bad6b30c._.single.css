@@ -1,0 +1,141 @@
+/* [project]/website/src/components/sections/PlayModesSection.module.css [app-client] (css) */
+.PlayModesSection-module__GYQv_W__section {
+  background-color: var(--ga-graphite);
+  border-top: 1px solid var(--ga-line-subtle);
+  padding-top: max(3.5rem, min(7vw, 6.5rem));
+  padding-bottom: max(3.5rem, min(7vw, 6.5rem));
+  position: relative;
+  overflow-x: clip;
+}
+
+.PlayModesSection-module__GYQv_W__header {
+  flex-direction: column;
+  gap: .65rem;
+  max-width: 680px;
+  margin-bottom: max(1.5rem, min(3vw, 2.5rem));
+  display: flex;
+}
+
+.PlayModesSection-module__GYQv_W__cardsGrid {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  grid-template-columns: repeat(3, minmax(215px, 1fr));
+  gap: max(.75rem, min(1.6vw, 1.25rem));
+  padding-top: .25rem;
+  padding-bottom: .25rem;
+  display: grid;
+  overflow-x: auto;
+}
+
+.PlayModesSection-module__GYQv_W__cardsGrid::-webkit-scrollbar {
+  display: none;
+}
+
+.PlayModesSection-module__GYQv_W__card {
+  scroll-snap-align: center;
+  border-radius: var(--radius-md);
+  background-color: var(--ga-graphite-2);
+  border: 1.5px solid var(--ga-line-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-micro) ease;
+  flex-direction: column;
+  gap: .7rem;
+  padding: max(.9rem, min(1.8vw, 1.35rem));
+  display: flex;
+}
+
+.PlayModesSection-module__GYQv_W__card:hover {
+  border-color: var(--ga-line-strong);
+}
+
+.PlayModesSection-module__GYQv_W__accent_coral .PlayModesSection-module__GYQv_W__modeIcon {
+  background: var(--ga-coral-soft);
+  color: #ffb29e;
+}
+
+.PlayModesSection-module__GYQv_W__accent_lime .PlayModesSection-module__GYQv_W__modeIcon {
+  color: var(--ga-lime);
+  background: rgba(223, 255, 71, .16);
+}
+
+.PlayModesSection-module__GYQv_W__accent_violet .PlayModesSection-module__GYQv_W__modeIcon {
+  background: var(--ga-violet-soft);
+  color: #d6c9ff;
+}
+
+.PlayModesSection-module__GYQv_W__cardTop {
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  display: flex;
+}
+
+.PlayModesSection-module__GYQv_W__modeIcon {
+  width: 32px;
+  height: 32px;
+  color: var(--ga-cream);
+  background: rgba(244, 240, 230, .08);
+  border-radius: 10px;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.PlayModesSection-module__GYQv_W__badge {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+  color: var(--ga-muted);
+  text-align: right;
+  font-size: .62rem;
+}
+
+.PlayModesSection-module__GYQv_W__diagramBox {
+  border-radius: var(--radius-sm);
+  background: var(--ga-graphite);
+  border: 1px solid var(--ga-line-subtle);
+  justify-content: center;
+  align-items: center;
+  padding: .5rem;
+  display: flex;
+}
+
+.PlayModesSection-module__GYQv_W__diagramSvg {
+  width: 100%;
+  max-width: 135px;
+  height: auto;
+}
+
+.PlayModesSection-module__GYQv_W__copy {
+  flex-direction: column;
+  gap: .3rem;
+  display: flex;
+}
+
+.PlayModesSection-module__GYQv_W__cardTitle {
+  font-family: var(--font-display);
+  letter-spacing: -.03em;
+  color: var(--ga-cream);
+  font-size: max(1.1rem, min(1.8vw, 1.5rem));
+  font-weight: 700;
+}
+
+.PlayModesSection-module__GYQv_W__desc {
+  color: var(--ga-muted);
+  font-size: .84rem;
+  line-height: 1.48;
+}
+
+.PlayModesSection-module__GYQv_W__supported {
+  border-top: 1px solid var(--ga-line-subtle);
+  margin-top: auto;
+  padding-top: .65rem;
+}
+
+.PlayModesSection-module__GYQv_W__supportedList {
+  font-family: var(--font-mono);
+  color: var(--ga-lime);
+  font-size: .7rem;
+}
+
+/*# sourceMappingURL=website_src_components_sections_PlayModesSection_module_css_bad6b30c._.single.css.map*/

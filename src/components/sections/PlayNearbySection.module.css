@@ -1,0 +1,116 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background-color: var(--ga-graphite-2);
+  border-top: 1px solid var(--ga-line-subtle);
+  overflow-x: clip;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(0.9rem, 4.5vw, 4.5rem);
+}
+
+.visualCol {
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.stageCard {
+  width: min(100%, 440px);
+  border-radius: clamp(14px, 6cqw, 36px);
+  background-color: var(--ga-graphite);
+  border: 1.5px solid var(--ga-line-subtle);
+  padding: clamp(0.55rem, 3.2cqw, 1.25rem);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.45rem, 2.2cqw, 0.9rem);
+}
+
+.meshSvg {
+  width: 100%;
+  height: auto;
+}
+
+.lobbyBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: clamp(0.35rem, 2cqw, 0.75rem) clamp(0.5rem, 2.5cqw, 1rem);
+  border-radius: clamp(8px, 3cqw, 16px);
+  background: var(--ga-graphite-2);
+  border: 1px solid var(--ga-line-subtle);
+}
+
+.lobbyCode {
+  font-family: var(--font-mono);
+  font-size: clamp(0.44rem, 2.1cqw, 0.74rem);
+  color: var(--ga-cream);
+  letter-spacing: 0.06em;
+}
+
+.lobbyStatus {
+  font-family: var(--font-mono);
+  font-size: clamp(0.44rem, 2cqw, 0.72rem);
+  font-weight: 600;
+  color: var(--ga-lime);
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.6rem, 1.6vw, 1.25rem);
+  min-width: 0;
+}
+
+.copyCol :global(.ga-section-title) {
+  font-size: clamp(1.3rem, 5.2vw, 4.75rem);
+}
+
+.eyebrowPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: clamp(0.28rem, 0.6vw, 0.42rem) clamp(0.55rem, 1vw, 0.9rem);
+  border-radius: var(--radius-pill);
+  background-color: var(--ga-violet-soft);
+  color: #c8b8ff;
+  border: 1px solid rgba(118, 84, 232, 0.45);
+  font-family: var(--font-mono);
+  font-size: clamp(0.52rem, 0.78vw, 0.74rem);
+  letter-spacing: 0.08em;
+}
+
+.body {
+  max-width: 540px;
+  font-size: clamp(0.75rem, 1.15vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--ga-muted);
+}
+
+.platformNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: clamp(0.5rem, 1.2vw, 0.9rem) clamp(0.6rem, 1.4vw, 1.05rem);
+  border-radius: clamp(10px, 1.4vw, 18px);
+  border: 1px solid var(--ga-line-subtle);
+  background: var(--ga-graphite);
+  color: var(--ga-cream);
+  font-size: clamp(0.68rem, 0.95vw, 0.88rem);
+  line-height: 1.45;
+}
+
+.platformNote svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ga-lime);
+}
