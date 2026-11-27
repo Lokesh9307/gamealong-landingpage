@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
+import { getWebsiteBaseUrl } from '../lib/site-url';
 import '../styles/globals.css';
 
 const spaceGrotesk = localFont({
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   title: 'GameAlong — Play Together. Anywhere.',
   description:
     'Social party games built for friends—Word Imposter, Housie 90, and Guess Ahead. Play Pass & Play on one phone, Online in private rooms, or Nearby on Android.',
-  metadataBase: new URL('https://gamealong.pages.dev'),
+  metadataBase: new URL(getWebsiteBaseUrl()),
   openGraph: {
     title: 'GameAlong — Play Together. Anywhere.',
     description:

@@ -1,24 +1,26 @@
 import type { MetadataRoute } from 'next';
+import { getWebsiteBaseUrl } from '../lib/site-url';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const base = getWebsiteBaseUrl();
   return [
     {
-      url: 'https://gamealong.pages.dev',
+      url: base,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
-      url: 'https://gamealong.pages.dev/download',
+      url: `${base}/download`,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: 'https://gamealong.pages.dev/privacy',
+      url: `${base}/privacy`,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
-      url: 'https://gamealong.pages.dev/terms',
+      url: `${base}/terms`,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
