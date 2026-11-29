@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -52,46 +52,59 @@ function formatDate(iso: string): string {
   }
 }
 
+function triggerApkDownload(apkUrl: string, version: string) {
+  const link = document.createElement('a');
+  link.href = apkUrl;
+  link.download = `GameAlong-v${version}.apk`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 export function DownloadCenterClient({ initialManifest }: { initialManifest: ReleaseManifest }) {
   const [manifest, setManifest] = useState<ReleaseManifest>(initialManifest);
+  const [manifestReady, setManifestReady] = useState(false);
   const [iosModalOpen, setIosModalOpen] = useState(false);
   const [autoDownloading, setAutoDownloading] = useState(false);
+  const autoTriggeredRef = useRef(false);
 
   // Refresh from /releases.json at runtime so new automated builds show immediately
   useEffect(() => {
     let cancelled = false;
-    void fetch('/releases.json', { cache: 'no-store' })
+    void fetch(`/releases.json?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((fresh: ReleaseManifest | null) => {
         if (!cancelled && fresh?.latest?.apkUrl) {
           setManifest(fresh);
         }
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) setManifestReady(true);
+      });
 
     return () => {
       cancelled = true;
     };
   }, []);
 
-  // When redirected from the mobile app via /download?autodownload=1, start latest APK download
+  // When redirected from the mobile app via /download?autodownload=1, trigger once on freshest release
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || autoTriggeredRef.current) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get('autodownload') !== '1') return;
 
     setAutoDownloading(true);
+    if (!manifestReady) return;
+
+    autoTriggeredRef.current = true;
+    const { apkUrl, version } = manifest.latest;
     const timer = window.setTimeout(() => {
-      const link = document.createElement('a');
-      link.href = manifest.latest.apkUrl;
-      link.download = `GameAlong-v${manifest.latest.version}.apk`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    }, 450);
+      triggerApkDownload(apkUrl, version);
+    }, 350);
 
     return () => window.clearTimeout(timer);
-  }, [manifest.latest.apkUrl, manifest.latest.version]);
+  }, [manifestReady, manifest.latest]);
 
   const { latest, versions } = manifest;
 
@@ -102,12 +115,12 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
           <ArrowLeft size={15} aria-hidden="true" />
           <span>Back to GameAlong</span>
         </Link>
-        <span className="ga-micro-label">{manifest.packageId}</span>
+        <span className={`ga-micro-label ${styles.packageBadge}`}>{manifest.packageId}</span>
       </div>
 
       <header className={styles.header}>
         <span className={styles.eyebrow}>OFFICIAL RELEASES · ANDROID &amp; IOS</span>
-        <h1 className="ga-section-title">DOWNLOAD GAMEALONG</h1>
+        <h1 className={`ga-section-title ${styles.pageTitle}`}>DOWNLOAD GAMEALONG</h1>
         <p className={styles.subtitle}>
           Always up to date. Every release build is published automatically here with verified
           checksums and full version history.
@@ -116,11 +129,21 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
 
       {autoDownloading ? (
         <div className={styles.autoBanner} role="status">
-          <CheckCircle2 size={18} aria-hidden="true" />
-          <span>
-            Starting download for <strong>GameAlong v{latest.version}</strong> (Build #
-            {latest.versionCode})… If it doesn&apos;t begin automatically, tap Download APK below.
-          </span>
+          <div className={styles.autoBannerCopy}>
+            <CheckCircle2 size={18} aria-hidden="true" />
+            <span>
+              Starting download for <strong>GameAlong v{latest.version}</strong> (Build #
+              {latest.versionCode})… If your browser blocked auto-download, tap below.
+            </span>
+          </div>
+          <a
+            href={latest.apkUrl}
+            download={`GameAlong-v${latest.version}.apk`}
+            className={styles.autoBannerBtn}
+          >
+            <Download size={15} aria-hidden="true" />
+            <span>Tap to Download APK</span>
+          </a>
         </div>
       ) : null}
 
@@ -159,7 +182,7 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
             <a
               href={latest.apkUrl}
               download={`GameAlong-v${latest.version}.apk`}
-              className="ga-btn-primary"
+              className={`ga-btn-primary ${styles.actionBtn}`}
             >
               <Download size={18} aria-hidden="true" />
               <span>Download Latest APK (v{latest.version})</span>
@@ -168,7 +191,7 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
             <button
               type="button"
               onClick={() => setIosModalOpen(true)}
-              className="ga-btn-secondary"
+              className={`ga-btn-secondary ${styles.actionBtn}`}
             >
               <Smartphone size={18} aria-hidden="true" />
               <span>Install for iOS (PWA)</span>
@@ -177,15 +200,66 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
         </div>
       </section>
 
-      {/* Version History Table */}
+      {/* Version History: Mobile Stacked Cards (<768px) + Desktop Table (>=768px) */}
       <section className={styles.tableSection} aria-labelledby="version-table-heading">
         <div className={styles.tableHeaderRow}>
           <h2 id="version-table-heading" className={styles.tableTitle}>
             All Released Versions
           </h2>
-          <span className="ga-micro-label">{versions.length} RELEASE{versions.length === 1 ? '' : 'S'}</span>
+          <span className="ga-micro-label">
+            {versions.length} RELEASE{versions.length === 1 ? '' : 'S'}
+          </span>
         </div>
 
+        {/* Mobile Version Cards */}
+        <div className={styles.versionCards}>
+          {versions.map((rel, index) => {
+            const isLatest = index === 0;
+            return (
+              <article
+                key={rel.tag}
+                className={`${styles.versionCard} ${isLatest ? styles.versionCardLatest : ''}`}
+              >
+                <div className={styles.versionCardTop}>
+                  <div className={styles.verCell}>
+                    <span className={styles.verStrong}>v{rel.version}</span>
+                    {isLatest ? (
+                      <span className={styles.statusLatest}>LATEST</span>
+                    ) : (
+                      <span className={styles.statusArchive}>ARCHIVE</span>
+                    )}
+                  </div>
+                  <span className={styles.monoCell}>Build #{rel.versionCode}</span>
+                </div>
+
+                <div className={styles.versionCardMeta}>
+                  <span>{rel.sizeLabel}</span>
+                  <span>·</span>
+                  <span>{formatDate(rel.releasedAt)}</span>
+                  <span>·</span>
+                  <span>Android APK</span>
+                </div>
+
+                <p className={styles.versionCardNotes}>{rel.notes}</p>
+
+                {isLatest ? (
+                  <a
+                    href={rel.apkUrl}
+                    download={`GameAlong-v${rel.version}.apk`}
+                    className={`${styles.rowBtnLatest} ${styles.mobileCardBtn}`}
+                  >
+                    <Download size={15} aria-hidden="true" />
+                    <span>Download v{rel.version} APK</span>
+                  </a>
+                ) : (
+                  <span className={styles.monoCell}>Included in v{latest.version} above</span>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table */}
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <thead>
@@ -220,16 +294,18 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
                     <td className={styles.monoCell}>{formatDate(rel.releasedAt)}</td>
                     <td className={styles.notesCell}>{rel.notes}</td>
                     <td>
-                      <a
-                        href={isLatest ? rel.apkUrl : rel.githubReleaseUrl}
-                        download={isLatest ? `GameAlong-v${rel.version}.apk` : undefined}
-                        target={isLatest ? undefined : '_blank'}
-                        rel={isLatest ? undefined : 'noopener noreferrer'}
-                        className={isLatest ? styles.rowBtnLatest : styles.rowBtnArchive}
-                      >
-                        <Download size={14} aria-hidden="true" />
-                        <span>APK</span>
-                      </a>
+                      {isLatest ? (
+                        <a
+                          href={rel.apkUrl}
+                          download={`GameAlong-v${rel.version}.apk`}
+                          className={styles.rowBtnLatest}
+                        >
+                          <Download size={14} aria-hidden="true" />
+                          <span>APK</span>
+                        </a>
+                      ) : (
+                        <span className={styles.monoCell}>Archived</span>
+                      )}
                     </td>
                   </tr>
                 );

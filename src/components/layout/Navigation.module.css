@@ -12,18 +12,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 .brandLink {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 0.9rem 0.45rem 0.65rem;
+  padding: 0.4rem 0.72rem 0.4rem 0.55rem;
   border-radius: var(--radius-pill);
   background: rgba(23, 23, 29, 0.78);
   backdrop-filter: blur(12px);
   border: 1px solid var(--ga-line-subtle);
+  flex-shrink: 0;
 }
 
 .links {
@@ -60,16 +61,33 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.55rem 1.05rem;
+  padding: 0.5rem 0.88rem;
   border-radius: var(--radius-pill);
   background: var(--ga-lime);
   color: var(--ga-graphite);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.875rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition:
     transform var(--dur-micro) var(--ease-tactile),
     background-color var(--dur-micro) ease;
+}
+
+@media (min-width: 768px) {
+  .nav {
+    gap: 1rem;
+  }
+
+  .brandLink {
+    padding: 0.45rem 0.9rem 0.45rem 0.65rem;
+  }
+
+  .cta {
+    padding: 0.55rem 1.05rem;
+    font-size: 0.875rem;
+  }
 }
 
 .cta:hover {
