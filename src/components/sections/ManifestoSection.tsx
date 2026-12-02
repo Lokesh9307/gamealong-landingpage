@@ -148,6 +148,16 @@ export function ManifestoSection() {
             >
               Guess Ahead
             </span>
+            <span
+              className={styles.stackPill}
+              style={{
+                background: 'var(--ga-graphite-3)',
+                color: 'var(--ga-lime)',
+                border: '1px solid var(--ga-lime)',
+              }}
+            >
+              Doodle Dash
+            </span>
           </div>
         </div>
       </div>

@@ -7,7 +7,7 @@ export const SITE_LINKS = {
 export type AccentToken = 'violet' | 'lime' | 'coral';
 
 export interface GameCatalogEntry {
-  readonly id: 'word-imposter' | 'housie' | 'heads-up';
+  readonly id: 'word-imposter' | 'housie' | 'heads-up' | 'doodle-dash';
   readonly name: string;
   readonly shortTag: string;
   readonly summary: string;
@@ -55,6 +55,17 @@ export const GAME_UNIVERSE: readonly GameCatalogEntry[] = [
     accent: 'coral',
     demoAnchor: '#demo-heads-up',
     highlightBadge: 'Tilt to score',
+  },
+  {
+    id: 'doodle-dash',
+    name: 'Doodle Dash',
+    shortTag: 'DRAW & GUESS',
+    summary: 'Sketch live, flood-fill colors, and race guesses in private rooms.',
+    playerCount: '3–10 players',
+    modes: ['Online', 'Web & Android'],
+    accent: 'lime',
+    demoAnchor: '#demo-doodle-dash',
+    highlightBadge: 'Live canvas',
   },
 ];
 
@@ -112,7 +123,7 @@ export const PLAY_MODES: readonly PlayModeCardData[] = [
     badge: 'ROOM CODE · CROSS-PLAY',
     subtitle: 'iOS, Android & Web together.',
     description: 'Join a private 6-letter room from any phone with real-time sync.',
-    supportedGames: 'Word Imposter · Housie 90',
+    supportedGames: 'Word Imposter · Housie 90 · Doodle Dash',
     accent: 'lime',
   },
   {
@@ -137,7 +148,7 @@ export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
   {
     number: '01',
     title: 'Pick a game.',
-    copy: 'Choose Word Imposter, Housie 90, or Guess Ahead.',
+    copy: 'Choose Word Imposter, Housie 90, Guess Ahead, or Doodle Dash.',
     detail: 'Each built for short travel-friendly rounds or full party nights.',
   },
   {

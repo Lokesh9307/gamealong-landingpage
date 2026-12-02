@@ -6,6 +6,7 @@ import { GameGallerySection } from '../components/sections/GameGallerySection';
 import { WordImposterDemo } from '../components/sections/demos/WordImposterDemo';
 import { HousieDemo } from '../components/sections/demos/HousieDemo';
 import { HeadsUpDemo } from '../components/sections/demos/HeadsUpDemo';
+import { DoodleDashDemo } from '../components/sections/demos/DoodleDashDemo';
 import { PlayModesSection } from '../components/sections/PlayModesSection';
 import { PlayNearbySection } from '../components/sections/PlayNearbySection';
 import { KineticTypographySection } from '../components/sections/KineticTypographySection';
@@ -25,6 +26,7 @@ export default function HomePage() {
         <WordImposterDemo />
         <HousieDemo />
         <HeadsUpDemo />
+        <DoodleDashDemo />
         <PlayModesSection />
         <PlayNearbySection />
         <KineticTypographySection />

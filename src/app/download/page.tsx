@@ -5,9 +5,12 @@ import releaseManifest from '../../data/releases.json';
 import { DownloadCenterClient, type ReleaseManifest } from './DownloadCenterClient';
 
 export const metadata: Metadata = {
-  title: 'Download GameAlong — Latest Android APK & iOS App',
+  title: 'Download Android APK & Play on iPhone — GameAlong',
   description:
-    'Download the latest verified GameAlong Android APK build or install the iOS Web App. View version history, file sizes, checksums, and release notes.',
+    'Download the latest GameAlong Android APK with SHA-256 checksum verification, or open GameAlong in Safari on iPhone and desktop browsers.',
+  alternates: {
+    canonical: '/download',
+  },
 };
 
 export default function DownloadPage() {

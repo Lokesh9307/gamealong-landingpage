@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { getWebsiteBaseUrl } from '../lib/site-url';
+import { UtmCapture } from '../components/analytics/UtmCapture';
 import '../styles/globals.css';
 
 const spaceGrotesk = localFont({
@@ -24,28 +25,33 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'GameAlong — Play Together. Anywhere.',
+  title: 'GameAlong — Multiplayer Party Games for Friends',
   description:
-    'Social party games built for friends—Word Imposter, Housie 90, and Guess Ahead. Play Pass & Play on one phone, Online in private rooms, or Nearby on Android.',
+    'Play Word Imposter, Housie 90, Guess Ahead and Doodle Dash with your friends. GameAlong brings multiplayer party games together on Android and iPhone.',
   metadataBase: new URL(getWebsiteBaseUrl()),
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'GameAlong — Play Together. Anywhere.',
-    description:
-      'Word Imposter, Housie 90, and Guess Ahead. Built for trains, sofas, and group nights—in person, online, or nearby.',
+    title: 'Your group has nothing to do? Play GameAlong.',
+    description: 'Bring your friends together. Play multiplayer party games on Android and iPhone.',
     type: 'website',
     siteName: 'GameAlong',
+    url: '/',
     images: [
       {
-        url: '/assets/hero-card-stack.svg',
-        alt: 'GameAlong layered game card artwork',
+        url: '/assets/og-share.png',
+        width: 1200,
+        height: 630,
+        alt: 'GameAlong multiplayer party games — Word Imposter, Housie 90, Guess Ahead, Doodle Dash',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'GameAlong — Play Together. Anywhere.',
-    description:
-      'Word Imposter, Housie 90, and Guess Ahead—Pass & Play, Online rooms, and Android Play Nearby.',
+    title: 'Your group has nothing to do? Play GameAlong.',
+    description: 'Bring your friends together. Play multiplayer party games on Android and iPhone.',
+    images: ['/assets/og-share.png'],
   },
   icons: {
     icon: '/assets/icon.png',
@@ -66,6 +72,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body>
+        <UtmCapture />
         <a href="#main-content" className="ga-skip-link">
           Skip to content
         </a>

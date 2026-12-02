@@ -154,7 +154,7 @@ export function HousieDemo() {
         <Reveal className={styles.copyCol}>
           <span className={styles.tag}>02 · HOUSIE 90 · 2–20 PLAYERS</span>
           <h2 id="housie-demo-title" className="ga-section-title">
-            THE NUMBER IS CALLED. EVERYONE IS WATCHING.
+            YOUR NEXT NUMBER COULD MAKE YOU THE WINNER.
           </h2>
           <p className={styles.body}>
             Live 1–90 draws sync across every phone in the room. Tap numbers on up to two 3×9

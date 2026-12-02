@@ -1,14 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Download, Smartphone, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowDown, ArrowUpRight, Play, Sparkles } from 'lucide-react';
 import { ensureGsapRegistered, MOTION_QUERIES } from '../../motion';
-import releaseManifest from '../../data/releases.json';
-import { IosInstallModal } from '../ui/IosInstallModal';
+import { SITE_LINKS } from '../../data/games';
+import { appendStoredUtm } from '../../lib/utm';
 import styles from './HeroSection.module.css';
 
 export function HeroSection() {
-  const [iosModalOpen, setIosModalOpen] = useState(false);
+  const [browserHref, setBrowserHref] = useState<string>(SITE_LINKS.webAppUrl);
+  const [downloadHref, setDownloadHref] = useState<string>('/download');
   const sectionRef = useRef<HTMLElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
@@ -22,6 +24,11 @@ export function HeroSection() {
   const cardBackCoralRef = useRef<HTMLDivElement>(null);
   const cardFrontRef = useRef<HTMLDivElement>(null);
   const ticketFloatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setBrowserHref(appendStoredUtm(SITE_LINKS.webAppUrl));
+    setDownloadHref(appendStoredUtm('/download'));
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -151,45 +158,46 @@ export function HeroSection() {
           <h1 className={`ga-display ${styles.headline}`}>
             <span className={styles.lineMask}>
               <span ref={line1Ref} className={styles.lineInner}>
-                PLAY.
+                YOUR GROUP HAS NOTHING TO DO?
               </span>
             </span>
             <span className={styles.lineMask}>
-              <span ref={line2Ref} className={styles.lineInner}>
-                ANYWHERE.
+              <span ref={line2Ref} className={`${styles.lineInner} ${styles.subLine}`}>
+                LET&apos;S CHANGE THAT.
               </span>
             </span>
           </h1>
 
           <div ref={pillRef} className={styles.limePill}>
             <Sparkles size={14} aria-hidden="true" />
-            <span>OFFLINE PASS &amp; PLAY · ONLINE ROOMS · NEARBY ANDROID</span>
+            <span>ANDROID APK · IPHONE PWA · BROWSER</span>
           </div>
 
           <div ref={copyRef} className={styles.copyWrap}>
             <p className={styles.lead}>
-              Social party games built for friends—not solo grinding. Bluff in Word Imposter, race
-              a live Housie 90 board, or hold Guess Ahead up to your forehead in seconds.
+              Play multiplayer party games with your friends—together at one table, remotely in
+              online rooms, or nearby on supported Android devices.
             </p>
           </div>
 
           <div ref={ctaRef} className={styles.ctaRow}>
-            <a
-              href={releaseManifest.latest.apkUrl}
-              download={`GameAlong-v${releaseManifest.latest.version}.apk`}
-              className="ga-btn-primary"
-            >
-              <Download size={18} aria-hidden="true" />
-              <span>Download for Android</span>
+            <Link href={downloadHref} className="ga-btn-primary">
+              <Play size={18} aria-hidden="true" />
+              <span>Start Playing</span>
+            </Link>
+            <a href="#games" className="ga-btn-secondary">
+              <span>Explore Games</span>
+              <ArrowDown size={17} aria-hidden="true" />
             </a>
-            <button
-              type="button"
-              onClick={() => setIosModalOpen(true)}
-              className="ga-btn-secondary"
+            <a
+              href={browserHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.browserLink}
             >
-              <Smartphone size={18} aria-hidden="true" />
-              <span>Download for iOS</span>
-            </button>
+              <span>Play in Browser</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
@@ -208,14 +216,16 @@ export function HeroSection() {
 
             <div ref={cardFrontRef} className={styles.frontCard}>
               <div className={styles.frontTop}>
-                <span className={styles.frontChip}>PASS &amp; PLAY · ONLINE</span>
+                <span className={styles.frontChip}>4 PARTY GAMES · NO SIGN-UP</span>
                 <span className={styles.frontDot} />
               </div>
 
               <div className={styles.frontCenter}>
                 <div className={styles.frontOrb} />
                 <p className={styles.frontTitle}>ONE GROUP.</p>
-                <p className={styles.frontSub}>Three chaos-ready party games in your pocket.</p>
+                <p className={styles.frontSub}>
+                  Imposter, Housie 90, Guess Ahead &amp; Doodle Dash in your pocket.
+                </p>
               </div>
 
               <div className={styles.frontFooter}>
@@ -241,8 +251,6 @@ export function HeroSection() {
         <span className="ga-micro-label">Scroll the story</span>
         <ArrowDown size={16} aria-hidden="true" />
       </a>
-
-      <IosInstallModal open={iosModalOpen} onClose={() => setIosModalOpen(false)} />
     </section>
   );
 }

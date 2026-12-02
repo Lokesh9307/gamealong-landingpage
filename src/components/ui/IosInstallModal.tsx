@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, PlusSquare, Share, Smartphone, X } from 'lucide-react';
 import { SITE_LINKS } from '../../data/games';
+import { appendStoredUtm } from '../../lib/utm';
 import { BrandLogo } from '../art/BrandLogo';
 import styles from './IosInstallModal.module.css';
 
@@ -12,6 +13,12 @@ interface IosInstallModalProps {
 }
 
 export function IosInstallModal({ open, onClose }: IosInstallModalProps) {
+  const [safariHref, setSafariHref] = useState<string>(SITE_LINKS.webAppUrl);
+
+  useEffect(() => {
+    setSafariHref(appendStoredUtm(SITE_LINKS.webAppUrl));
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -38,10 +45,11 @@ export function IosInstallModal({ open, onClose }: IosInstallModalProps) {
             <BrandLogo size={36} showWordmark={false} />
             <div>
               <h2 id="ios-install-title" className={styles.title}>
-                Install GameAlong on iOS
+                Play on iPhone (Safari PWA)
               </h2>
               <p className={styles.subtitle}>
-                Runs full-screen as an iPhone/iPad Web App — free, no App Store needed
+                Open GameAlong in Safari and add it to your Home Screen for convenient full-screen
+                access.
               </p>
             </div>
           </div>
@@ -57,15 +65,14 @@ export function IosInstallModal({ open, onClose }: IosInstallModalProps) {
         </div>
 
         <div className={styles.stepsBox}>
-          <span className="ga-micro-label">HOW TO INSTALL ON IPHONE / IPAD</span>
+          <span className="ga-micro-label">HOW TO ADD TO YOUR IPHONE HOME SCREEN</span>
 
           <div className={styles.stepRow}>
             <span className={styles.stepBadge}>
               <Smartphone size={16} />
             </span>
             <p className={styles.stepText}>
-              1. Open <strong>gamealong.pages.dev</strong> in <strong>Safari</strong> (an automatic
-              install popup will also appear there).
+              1. Open GameAlong (<strong>gamealong.pages.dev</strong>) in <strong>Safari</strong>.
             </p>
           </div>
 
@@ -74,7 +81,7 @@ export function IosInstallModal({ open, onClose }: IosInstallModalProps) {
               <Share size={16} />
             </span>
             <p className={styles.stepText}>
-              2. Tap the <strong>Share</strong> icon at the bottom of Safari.
+              2. Tap the <strong>Share</strong> button in Safari.
             </p>
           </div>
 
@@ -83,20 +90,28 @@ export function IosInstallModal({ open, onClose }: IosInstallModalProps) {
               <PlusSquare size={16} />
             </span>
             <p className={styles.stepText}>
-              3. Scroll down, tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>
-              .
+              3. Select <strong>Add to Home Screen</strong>.
+            </p>
+          </div>
+
+          <div className={styles.stepRow}>
+            <span className={styles.stepBadge}>
+              <ArrowUpRight size={16} />
+            </span>
+            <p className={styles.stepText}>
+              4. Launch <strong>GameAlong</strong> from your Home Screen.
             </p>
           </div>
         </div>
 
         <div className={styles.actions}>
           <a
-            href={SITE_LINKS.webAppUrl}
+            href={safariHref}
             target="_blank"
             rel="noopener noreferrer"
             className="ga-btn-primary"
           >
-            <span>Open &amp; Install GameAlong iOS PWA</span>
+            <span>Open GameAlong in Safari</span>
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <button type="button" className="ga-btn-secondary" onClick={onClose}>

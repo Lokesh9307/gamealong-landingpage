@@ -49,6 +49,41 @@ function GameCardArtwork({ id }: { id: GameCatalogEntry['id'] }) {
     );
   }
 
+  if (id === 'doodle-dash') {
+    return (
+      <svg viewBox="0 0 280 170" fill="none" className={styles.artSvg} aria-hidden="true">
+        <rect x="28" y="28" width="224" height="118" rx="22" transform="rotate(-4 140 87)" fill="#FF704B" />
+        <rect
+          x="36"
+          y="24"
+          width="208"
+          height="118"
+          rx="20"
+          fill="#FFFDF7"
+          stroke="#17171D"
+          strokeWidth="3"
+        />
+        <circle cx="58" cy="44" r="6" fill="#17171D" />
+        <circle cx="76" cy="44" r="6" fill="#FF704B" />
+        <circle cx="94" cy="44" r="6" fill="#DFFF47" />
+        <circle cx="216" cy="44" r="9" fill="#DFFF47" stroke="#17171D" strokeWidth="2" />
+        <path
+          d="M 62 96 Q 94 56 136 84 Q 174 110 218 66"
+          stroke="#7654E8"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 76 74 Q 124 108 176 72 T 216 94"
+          stroke="#FF704B"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <rect x="78" y="114" width="124" height="16" rx="8" fill="#EFFFC4" stroke="#17171D" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 280 170" fill="none" className={styles.artSvg} aria-hidden="true">
       <rect x="34" y="28" width="212" height="118" rx="24" transform="rotate(-5 140 87)" fill="#FF704B" />
@@ -74,7 +109,7 @@ export function GameGallerySection() {
     <HorizontalScrollSection
       id="games"
       eyebrow="THE GAME UNIVERSE"
-      title="THREE WAYS TO START TROUBLE."
+      title="FOUR WAYS TO START TROUBLE."
       subtitle="Every game in GameAlong is built for groups—never solo grinding. Scroll across the lineup or jump into each scene below."
     >
       {GAME_UNIVERSE.map((game, idx) => (

@@ -2,19 +2,28 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Download, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Download, Globe, Smartphone } from 'lucide-react';
 import { ensureGsapRegistered, MOTION_QUERIES } from '../../motion';
 import releaseManifest from '../../data/releases.json';
+import { SITE_LINKS } from '../../data/games';
+import { appendStoredUtm } from '../../lib/utm';
 import { BrandLogo } from '../art/BrandLogo';
 import { IosInstallModal } from '../ui/IosInstallModal';
 import styles from './FinalCTASection.module.css';
 
 export function FinalCTASection() {
   const [iosModalOpen, setIosModalOpen] = useState(false);
+  const [browserHref, setBrowserHref] = useState<string>(SITE_LINKS.webAppUrl);
+  const [downloadHref, setDownloadHref] = useState<string>('/download');
   const sectionRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const violetShapeRef = useRef<HTMLDivElement>(null);
   const coralShapeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setBrowserHref(appendStoredUtm(SITE_LINKS.webAppUrl));
+    setDownloadHref(appendStoredUtm('/download'));
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -97,8 +106,8 @@ export function FinalCTASection() {
         </h2>
 
         <p className={styles.subcopy}>
-          Open the live Web App right away on iPhone, Android, or desktop—add it to your Home
-          Screen for instant full-screen launches.
+          Download the Android APK, open GameAlong in Safari on iPhone, or play directly in your
+          browser—no sign-ups required.
         </p>
 
         <div className={styles.ctaGroup}>
@@ -108,7 +117,7 @@ export function FinalCTASection() {
             className={`ga-btn-primary ${styles.mainCta}`}
           >
             <Download size={20} aria-hidden="true" />
-            <span>Download for Android</span>
+            <span>Download Android APK</span>
           </a>
           <button
             type="button"
@@ -116,16 +125,26 @@ export function FinalCTASection() {
             className={`ga-btn-secondary ${styles.mainCta}`}
           >
             <Smartphone size={20} aria-hidden="true" />
-            <span>Download for iOS</span>
+            <span>Play on iPhone</span>
           </button>
+          <a
+            href={browserHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`ga-btn-secondary ${styles.mainCta}`}
+          >
+            <Globe size={20} aria-hidden="true" />
+            <span>Play in Browser</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
 
         <Link
-          href="/download"
+          href={downloadHref}
           className="ga-micro-label"
           style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}
         >
-          View version history, checksums &amp; release notes →
+          View release notes, SHA-256 checksum &amp; FAQ →
         </Link>
       </div>
 

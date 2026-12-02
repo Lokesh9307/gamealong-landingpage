@@ -475,41 +475,216 @@
   opacity: 0.92;
 }
 
-/* Install Guide Grid */
-.guideGrid {
+/* Install Guide Grid -> Platform Grid + FAQ + Support */
+.platformGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
-@media (min-width: 768px) {
-  .guideGrid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+@media (min-width: 900px) {
+  .platformGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
   }
 }
 
-.guideCard {
-  border-radius: 20px;
+.platformCard {
+  border-radius: 22px;
+  background-color: var(--ga-graphite-2);
+  border: 1.5px solid var(--ga-line-subtle);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-card);
+}
+
+.platformAndroid {
+  border-color: rgba(223, 255, 71, 0.5);
+}
+
+.platformIphone {
+  border-color: rgba(255, 112, 75, 0.45);
+}
+
+.platformHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.platformBadgeLime,
+.platformBadgeCoral,
+.platformBadgeOutline {
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.platformBadgeLime {
+  background: var(--ga-lime);
+  color: var(--ga-graphite);
+}
+
+.platformBadgeCoral {
+  background: var(--ga-coral);
+  color: var(--ga-graphite);
+}
+
+.platformBadgeOutline {
+  border: 1px solid var(--ga-line-strong);
+  color: var(--ga-cream);
+}
+
+.platformTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ga-cream);
+}
+
+.platformCopy {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ga-muted);
+}
+
+.stepsMini,
+.specsList {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--ga-cream);
+  opacity: 0.9;
+  margin-bottom: auto;
+}
+
+.platformActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.checksumLine {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ga-muted);
+  word-break: break-all;
+}
+
+.faqSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.faqBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ga-lime);
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.faqItem {
+  border-radius: 18px;
   background: var(--ga-graphite-2);
   border: 1px solid var(--ga-line-subtle);
-  padding: 1.15rem;
+  overflow: hidden;
+}
+
+.faqTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ga-cream);
+}
+
+.faqTrigger:hover {
+  background: rgba(244, 240, 230, 0.03);
+}
+
+.faqIcon {
+  flex-shrink: 0;
+  color: var(--ga-muted);
+  transition: transform var(--dur-micro) ease;
+}
+
+.faqIconOpen {
+  flex-shrink: 0;
+  color: var(--ga-lime);
+  transform: rotate(180deg);
+  transition: transform var(--dur-micro) ease;
+}
+
+.faqAnswer {
+  padding: 0 1.2rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ga-muted);
+}
+
+.supportCard {
+  border-radius: 22px;
+  background: var(--ga-graphite-2);
+  border: 1px solid var(--ga-line-strong);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .supportCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.65rem;
+  }
+}
+
+.supportCopy {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  max-width: 620px;
 }
 
-@media (min-width: 768px) {
-  .guideCard {
-    border-radius: var(--radius-md);
-    padding: 1.35rem;
-  }
+.supportBtn {
+  flex-shrink: 0;
+  min-height: 46px;
 }
 
 .guideTitle {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--ga-cream);
 }
 

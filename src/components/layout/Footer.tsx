@@ -18,6 +18,8 @@ export function Footer() {
           <span className={styles.tickerDot} />
           <span>GUESS AHEAD</span>
           <span className={styles.tickerDot} />
+          <span>DOODLE DASH</span>
+          <span className={styles.tickerDot} />
           <span>PASS &amp; PLAY · ONLINE · NEARBY</span>
           <span className={styles.tickerDot} />
           <span>GAMEALONG</span>
@@ -27,6 +29,8 @@ export function Footer() {
           <span>HOUSIE 90</span>
           <span className={styles.tickerDot} />
           <span>GUESS AHEAD</span>
+          <span className={styles.tickerDot} />
+          <span>DOODLE DASH</span>
           <span className={styles.tickerDot} />
           <span>PASS &amp; PLAY · ONLINE · NEARBY</span>
         </div>
@@ -42,14 +46,15 @@ export function Footer() {
 
         <nav className={styles.linkGroup} aria-label="Footer navigation">
           <Link href="/#games">Games</Link>
-          <Link href="/download">Downloads</Link>
+          <Link href="/download">Download APK &amp; iPhone</Link>
+          <Link href="/download#faq">FAQ</Link>
           <a href={SITE_LINKS.webAppUrl} target="_blank" rel="noopener noreferrer">
-            Launch Web App
+            Play in Browser
           </a>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
-          <a href={SITE_LINKS.githubRepo} target="_blank" rel="noopener noreferrer">
-            GitHub
+          <a href={`${SITE_LINKS.githubRepo}/issues`} target="_blank" rel="noopener noreferrer">
+            Support
           </a>
         </nav>
       </div>

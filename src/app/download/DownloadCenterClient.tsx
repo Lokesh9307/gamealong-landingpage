@@ -4,12 +4,19 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ArrowUpRight,
   CheckCircle2,
+  ChevronDown,
   Download,
   FileArchive,
+  Globe,
+  HelpCircle,
+  MessageSquareWarning,
   ShieldCheck,
   Smartphone,
 } from 'lucide-react';
+import { SITE_LINKS } from '../../data/games';
+import { appendStoredUtm } from '../../lib/utm';
 import { IosInstallModal } from '../../components/ui/IosInstallModal';
 import styles from './download.module.css';
 
@@ -39,6 +46,57 @@ export interface ReleaseManifest {
   versions: ReleaseEntry[];
 }
 
+interface FaqItem {
+  readonly id: string;
+  readonly question: string;
+  readonly answer: string;
+}
+
+const DOWNLOAD_FAQS: readonly FaqItem[] = [
+  {
+    id: 'free',
+    question: 'Is GameAlong free?',
+    answer:
+      'Yes. GameAlong is free to play on Android (APK), iPhone (Safari Web App), and desktop web browsers with no paid tiers or ads.',
+  },
+  {
+    id: 'cross-play',
+    question: 'Can Android and iPhone players play together?',
+    answer:
+      'Yes. Word Imposter, Housie 90, and Doodle Dash support Online Private Rooms where Android APK users, iPhone Safari PWA players, and desktop browsers join the same 6-letter room code together.',
+  },
+  {
+    id: 'account',
+    question: 'Do I need to create an account?',
+    answer:
+      'No. GameAlong uses instant guest sessions—just enter a nickname when creating or joining a room. No email, password, or phone number is required.',
+  },
+  {
+    id: 'remote',
+    question: 'Can I play with friends remotely?',
+    answer:
+      'Yes. Create an Online Room in Word Imposter, Housie 90, or Doodle Dash and share your 6-letter room code with friends anywhere.',
+  },
+  {
+    id: 'offline',
+    question: 'Can I play without an internet connection?',
+    answer:
+      'Yes. Word Imposter and Guess Ahead run completely offline on one phone via Pass & Play. In addition, the Android app supports Play Nearby over Bluetooth and Wi-Fi Direct peer-to-peer for Word Imposter and Housie 90 without mobile data or a router.',
+  },
+  {
+    id: 'install-android',
+    question: 'How do I install the Android APK?',
+    answer:
+      'Tap "Download Android APK" above, open the downloaded GameAlong.apk file from your browser or Downloads folder, and allow "Install unknown apps" when prompted by Android.',
+  },
+  {
+    id: 'install-iphone',
+    question: 'How do I install GameAlong on iPhone?',
+    answer:
+      'Open gamealong.pages.dev in Safari, tap the Share button, choose "Add to Home Screen", and launch GameAlong from your Home Screen. No App Store download is needed.',
+  },
+];
+
 function formatDate(iso: string): string {
   try {
     return new Intl.DateTimeFormat('en-US', {
@@ -66,7 +124,13 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
   const [manifestReady, setManifestReady] = useState(false);
   const [iosModalOpen, setIosModalOpen] = useState(false);
   const [autoDownloading, setAutoDownloading] = useState(false);
+  const [openFaqId, setOpenFaqId] = useState<string>('free');
+  const [browserHref, setBrowserHref] = useState<string>(SITE_LINKS.webAppUrl);
   const autoTriggeredRef = useRef(false);
+
+  useEffect(() => {
+    setBrowserHref(appendStoredUtm(SITE_LINKS.webAppUrl));
+  }, []);
 
   // Refresh from /releases.json at runtime so new automated builds show immediately
   useEffect(() => {
@@ -119,11 +183,11 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
       </div>
 
       <header className={styles.header}>
-        <span className={styles.eyebrow}>OFFICIAL RELEASES · ANDROID &amp; IOS</span>
-        <h1 className={`ga-section-title ${styles.pageTitle}`}>DOWNLOAD GAMEALONG</h1>
+        <span className={styles.eyebrow}>CHOOSE YOUR PLATFORM · FREE TO PLAY</span>
+        <h1 className={`ga-section-title ${styles.pageTitle}`}>START PLAYING GAMEALONG</h1>
         <p className={styles.subtitle}>
-          Always up to date. Every release build is published automatically here with verified
-          checksums and full version history.
+          Pick your device below. Android users can install the direct APK, while iPhone and desktop
+          players jump straight in via Safari PWA or any modern browser.
         </p>
       </header>
 
@@ -147,11 +211,127 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
         </div>
       ) : null}
 
-      {/* Latest Release Card */}
+      {/* Platform-Specific Split Cards: ANDROID vs IPHONE vs BROWSER */}
+      <section className={styles.platformGrid} aria-label="Platform choices">
+        {/* Android APK Card */}
+        <article className={`${styles.platformCard} ${styles.platformAndroid}`}>
+          <div className={styles.platformHeader}>
+            <span className={styles.platformBadgeLime}>ANDROID</span>
+            <span className={styles.tagMono}>v{latest.version} · Build #{latest.versionCode}</span>
+          </div>
+
+          <h2 className={styles.platformTitle}>Download Android APK</h2>
+          <p className={styles.platformCopy}>
+            Download and install GameAlong directly on your Android phone. Includes all 4 games plus
+            Bluetooth/Wi-Fi Play Nearby support.
+          </p>
+
+          <div className={styles.specsRow}>
+            <span className={styles.specChip}>
+              <FileArchive size={14} aria-hidden="true" />
+              {latest.sizeLabel}
+            </span>
+            <span className={styles.specChip}>{latest.minAndroid}</span>
+            <span className={styles.specChip} title={`SHA-256: ${latest.sha256}`}>
+              <ShieldCheck size={14} aria-hidden="true" />
+              SHA-256: {latest.sha256.slice(0, 12)}…
+            </span>
+          </div>
+
+          <ol className={styles.stepsMini}>
+            <li>Tap Download Android APK below ({latest.sizeLabel}).</li>
+            <li>Open the downloaded APK file from your notifications or Downloads.</li>
+            <li>Allow &ldquo;Install unknown apps&rdquo; for your browser once, then open.</li>
+          </ol>
+
+          <a
+            href={latest.apkUrl}
+            download={`GameAlong-v${latest.version}.apk`}
+            className={`ga-btn-primary ${styles.actionBtn}`}
+          >
+            <Download size={18} aria-hidden="true" />
+            <span>Download Android APK</span>
+          </a>
+        </article>
+
+        {/* iPhone Safari PWA Card */}
+        <article className={`${styles.platformCard} ${styles.platformIphone}`}>
+          <div className={styles.platformHeader}>
+            <span className={styles.platformBadgeCoral}>IPHONE &amp; IPAD</span>
+            <span className={styles.tagMono}>Safari Web App</span>
+          </div>
+
+          <h2 className={styles.platformTitle}>Play on iPhone</h2>
+          <p className={styles.platformCopy}>
+            Open GameAlong in Safari and start playing immediately. Add it to your Home Screen for
+            full-screen access—no App Store download required.
+          </p>
+
+          <ol className={styles.stepsMini}>
+            <li>Open GameAlong in <strong>Safari</strong>.</li>
+            <li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>
+            <li>Select <strong>Add to Home Screen</strong>.</li>
+            <li>Launch <strong>GameAlong</strong> from your Home Screen.</li>
+          </ol>
+
+          <div className={styles.platformActions}>
+            <a
+              href={browserHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`ga-btn-primary ${styles.actionBtn}`}
+            >
+              <Smartphone size={18} aria-hidden="true" />
+              <span>Play on iPhone (Safari)</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setIosModalOpen(true)}
+              className={`ga-btn-secondary ${styles.actionBtn}`}
+            >
+              <span>View Step-by-Step Guide</span>
+            </button>
+          </div>
+        </article>
+
+        {/* Browser Direct Play Card */}
+        <article className={styles.platformCard}>
+          <div className={styles.platformHeader}>
+            <span className={styles.platformBadgeOutline}>DESKTOP &amp; WEB</span>
+            <span className={styles.tagMono}>Instant Launch</span>
+          </div>
+
+          <h2 className={styles.platformTitle}>Play in Browser</h2>
+          <p className={styles.platformCopy}>
+            Join friends directly from Chrome, Safari, Edge, or Firefox with no installation.
+            Cross-play works seamlessly with Android and iPhone players via 6-letter room codes.
+          </p>
+
+          <ul className={styles.specsList}>
+            <li>Live online rooms for Word Imposter, Housie 90 &amp; Doodle Dash</li>
+            <li>No sign-up, password, or download required</li>
+            <li>Mobile-friendly layout ready for quick group play</li>
+          </ul>
+
+          <a
+            href={browserHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`ga-btn-secondary ${styles.actionBtn}`}
+          >
+            <Globe size={18} aria-hidden="true" />
+            <span>Play in Browser</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </article>
+      </section>
+
+      {/* Latest Release Details Card */}
       <section className={styles.latestCard} aria-labelledby="latest-release-heading">
         <div className={styles.latestTop}>
           <div className={styles.latestMetaLeft}>
-            <span className={styles.latestPill}>LATEST VERSION</span>
+            <span className={styles.latestPill}>LATEST BUILD</span>
             <span className={styles.tagMono}>{latest.tag}</span>
           </div>
           <span className={styles.dateMono}>Released {formatDate(latest.releasedAt)}</span>
@@ -163,39 +343,9 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
               GameAlong v{latest.version}
             </h2>
             <p className={styles.latestNotes}>{latest.notes}</p>
-
-            <div className={styles.specsRow}>
-              <span className={styles.specChip}>
-                <FileArchive size={14} aria-hidden="true" />
-                {latest.sizeLabel}
-              </span>
-              <span className={styles.specChip}>Build #{latest.versionCode}</span>
-              <span className={styles.specChip}>{latest.minAndroid}</span>
-              <span className={styles.specChip} title={`SHA-256: ${latest.sha256}`}>
-                <ShieldCheck size={14} aria-hidden="true" />
-                SHA-256: {latest.sha256.slice(0, 10)}…
-              </span>
-            </div>
-          </div>
-
-          <div className={styles.latestActions}>
-            <a
-              href={latest.apkUrl}
-              download={`GameAlong-v${latest.version}.apk`}
-              className={`ga-btn-primary ${styles.actionBtn}`}
-            >
-              <Download size={18} aria-hidden="true" />
-              <span>Download Latest APK (v{latest.version})</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setIosModalOpen(true)}
-              className={`ga-btn-secondary ${styles.actionBtn}`}
-            >
-              <Smartphone size={18} aria-hidden="true" />
-              <span>Install for iOS (PWA)</span>
-            </button>
+            <p className={styles.checksumLine}>
+              Full SHA-256: <code>{latest.sha256}</code>
+            </p>
           </div>
         </div>
       </section>
@@ -315,34 +465,71 @@ export function DownloadCenterClient({ initialManifest }: { initialManifest: Rel
         </div>
       </section>
 
-      {/* Install instructions */}
-      <section className={styles.guideGrid} aria-label="Install instructions">
-        <div className={styles.guideCard}>
-          <span className="ga-micro-label">STEP 01</span>
-          <h3 className={styles.guideTitle}>Download the APK</h3>
-          <p className={styles.guideText}>
-            Tap Download Latest APK above. Your existing saved games, stats, and preferences stay
-            intact when updating over an older version.
-          </p>
+      {/* Frequently Asked Questions */}
+      <section id="faq" className={styles.faqSection} aria-labelledby="faq-heading">
+        <div className={styles.tableHeaderRow}>
+          <h2 id="faq-heading" className={styles.tableTitle}>
+            Frequently Asked Questions
+          </h2>
+          <span className={styles.faqBadge}>
+            <HelpCircle size={14} aria-hidden="true" />
+            <span>INSTALL &amp; PLAY HELP</span>
+          </span>
         </div>
 
-        <div className={styles.guideCard}>
-          <span className="ga-micro-label">STEP 02</span>
-          <h3 className={styles.guideTitle}>Allow &amp; Install</h3>
-          <p className={styles.guideText}>
-            Open the downloaded file and enable &ldquo;Install unknown apps&rdquo; for your browser
-            once if Android prompts you.
-          </p>
+        <div className={styles.faqList}>
+          {DOWNLOAD_FAQS.map((item) => {
+            const expanded = openFaqId === item.id;
+            return (
+              <div key={item.id} className={styles.faqItem}>
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={`faq-panel-${item.id}`}
+                  onClick={() => setOpenFaqId(expanded ? '' : item.id)}
+                  className={styles.faqTrigger}
+                >
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className={expanded ? styles.faqIconOpen : styles.faqIcon}
+                  />
+                </button>
+                {expanded ? (
+                  <div id={`faq-panel-${item.id}`} className={styles.faqAnswer}>
+                    <p>{item.answer}</p>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
+      </section>
 
-        <div className={styles.guideCard}>
-          <span className="ga-micro-label">STEP 03</span>
-          <h3 className={styles.guideTitle}>Playing on iPhone?</h3>
+      {/* Support & Contact */}
+      <section id="support" className={styles.supportCard} aria-labelledby="support-heading">
+        <div className={styles.supportCopy}>
+          <span className="ga-micro-label">SUPPORT &amp; BUG REPORTS</span>
+          <h2 id="support-heading" className={styles.guideTitle}>
+            Need install help or want to report a room issue?
+          </h2>
           <p className={styles.guideText}>
-            Tap Install for iOS above to add GameAlong straight to your iPhone Home Screen in Safari
-            for full-screen online &amp; pass-and-play rooms.
+            Open an issue on our public repository with your device model, browser or Android
+            version, and room code if applicable. Privacy and match-history deletion requests are
+            also handled there.
           </p>
         </div>
+        <a
+          href={`${SITE_LINKS.githubRepo}/issues`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`ga-btn-secondary ${styles.supportBtn}`}
+        >
+          <MessageSquareWarning size={17} aria-hidden="true" />
+          <span>Open Support Issue on GitHub</span>
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
       </section>
 
       <IosInstallModal open={iosModalOpen} onClose={() => setIosModalOpen(false)} />

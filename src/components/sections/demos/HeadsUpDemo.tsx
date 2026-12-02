@@ -97,7 +97,7 @@ export function HeadsUpDemo() {
         <Reveal className={styles.copyCol}>
           <span className={styles.tag}>03 · GUESS AHEAD · 2–12 PLAYERS</span>
           <h2 id="headsup-demo-title" className="ga-section-title">
-            HOLD IT UP. GET THEM GUESSING.
+            GUESS WHAT&apos;S ON YOUR HEAD BEFORE TIME RUNS OUT.
           </h2>
           <p className={styles.body}>
             Place the phone on your forehead while everyone else shouts, acts, and hums clues.

@@ -1,10 +1,16 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Navigation } from '../../components/layout/Navigation';
 import { Footer } from '../../components/layout/Footer';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Terms — GameAlong',
+  description:
+    'Terms of use for GameAlong offline, online room, and Android Play Nearby multiplayer games.',
+  alternates: {
+    canonical: '/terms',
+  },
 };
 
 export default function TermsPage() {
@@ -39,8 +45,9 @@ export default function TermsPage() {
 
         <h1 className="ga-section-title">Terms</h1>
         <p style={{ color: 'var(--ga-muted)', lineHeight: 1.7 }}>
-          GameAlong provides social party games for entertainment with friends in person, online in
-          private rooms, and nearby on supported devices.
+          GameAlong provides social party games—Word Imposter, Housie 90, Guess Ahead, and Doodle
+          Dash—for entertainment with friends in person, online in private rooms, and nearby on
+          supported Android devices.
         </p>
 
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
@@ -48,19 +55,40 @@ export default function TermsPage() {
             Fair Play &amp; Private Rooms
           </h2>
           <p style={{ color: 'var(--ga-muted)', lineHeight: 1.7 }}>
-            Online rooms are private and accessed by room code. Hosts and players are responsible
-            for keeping room codes within their intended group and respecting all participants.
+            Online rooms are accessed via room codes shared between friends. Hosts and players are
+            responsible for keeping room codes within their intended group, choosing appropriate
+            nicknames/chat messages, and respecting other participants.
           </p>
         </section>
 
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>
-            Availability
+            Platform Capabilities &amp; Availability
           </h2>
           <p style={{ color: 'var(--ga-muted)', lineHeight: 1.7 }}>
-            GameAlong is provided as-is. Features such as Bluetooth / Wi‑Fi P2P Play Nearby require
-            supported native Android hardware and permissions, while Online and Pass &amp; Play
-            modes run across supported browsers and mobile devices.
+            GameAlong is provided as-is. Features such as Bluetooth and Wi‑Fi Direct Play Nearby
+            require supported native Android hardware and OS permissions, while Online Rooms and Pass
+            &amp; Play modes run across supported browsers, iPhone Safari PWA, and Android devices.
+          </p>
+        </section>
+
+        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>Support</h2>
+          <p style={{ color: 'var(--ga-muted)', lineHeight: 1.7 }}>
+            For help, bug reports, or questions about GameAlong, visit{' '}
+            <a
+              href="https://github.com/Lokesh9307/GameAlong/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--ga-lime)', textDecoration: 'underline' }}
+            >
+              github.com/Lokesh9307/GameAlong/issues
+            </a>{' '}
+            or check the{' '}
+            <Link href="/download#faq" style={{ color: 'var(--ga-lime)', textDecoration: 'underline' }}>
+              Download FAQ
+            </Link>
+            .
           </p>
         </section>
       </main>
